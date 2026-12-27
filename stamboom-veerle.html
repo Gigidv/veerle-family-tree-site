@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family tree: Veerle de Vries (sourced)</title>
+<style>
+  :root{
+    --bg:#0b1020;
+    --bg2:#101a33;
+    --panel:#121a2e;
+    --panel2:#1a243d;
+    --ink:#ecf2ff;
+    --muted:#95a3c8;
+    --line:#2c3a61;
+    --card:#151f37;
+    --card2:#1c2a49;
+    --proven:#4fd58b;
+    --strong:#5ca0ff;
+    --probable:#f4b247;
+    --unproven:#ef7272;
+    --family:#b797ff;
+    --fact:#12261e;
+    --context:#201d33;
+    --glow:0 12px 28px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    color:var(--ink);
+    font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    background:
+      radial-gradient(circle at 20% 0%, rgba(76,108,196,.25), transparent 40%),
+      radial-gradient(circle at 85% 0%, rgba(132,80,168,.2), transparent 45%),
+      linear-gradient(180deg,var(--bg),var(--bg2));
+  }
+  header{
+    padding:30px 24px 12px;
+  }
+  .hero-shell{
+    max-width:1240px;
+    margin:0 auto;
+    padding:26px;
+    border:1px solid var(--line);
+    border-radius:18px;
+    background:linear-gradient(140deg, rgba(28,42,73,.88), rgba(15,25,46,.92));
+    box-shadow:var(--glow);
+  }
+  .eyebrow{
+    margin:0 0 8px;
+    color:#c6d4ff;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    font-size:11px;
+    font-weight:700;
+  }
+  h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:32px;margin:0 0 8px}
+  h2{font-family:Georgia,serif;font-weight:600;font-size:23px;margin:0 0 10px}
+  h3{font-size:16px;margin:18px 0 6px}
+  .sub{color:var(--muted);max-width:1000px}
+  .stats{
+    margin-top:16px;
+    display:grid;
+    gap:10px;
+    grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  }
+  .stat{
+    background:rgba(255,255,255,.03);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:10px 12px;
+  }
+  .stat .k{
+    color:var(--muted);
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+  }
+  .stat .v{
+    font-size:22px;
+    font-weight:700;
+    margin-top:2px;
+  }
+  nav{
+    position:sticky;
+    top:0;
+    z-index:6;
+    backdrop-filter: blur(8px);
+    background:rgba(11,16,32,.78);
+    border-bottom:1px solid var(--line);
+    padding:10px 24px;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+  nav a{
+    color:var(--ink);
+    text-decoration:none;
+    font-weight:600;
+    font-size:13px;
+    padding:6px 10px;
+    border-radius:999px;
+    border:1px solid transparent;
+  }
+  nav a:hover{border-color:var(--line);background:rgba(255,255,255,.04)}
+  main{
+    padding:16px 24px 60px;
+    max-width:1240px;
+    margin:0 auto;
+  }
+  section{
+    margin-top:14px;
+    border:1px solid var(--line);
+    border-radius:16px;
+    background:rgba(13,20,38,.72);
+    padding:18px;
+    box-shadow:var(--glow);
+  }
+  .legend{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 6px;font-size:13px}
+  .legend label{display:flex;align-items:center;gap:6px;cursor:pointer;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+  .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+  .b-proven{background:var(--proven)} .b-strong{background:var(--strong)} .b-probable{background:var(--probable)} .b-unproven{background:var(--unproven)} .b-family{background:var(--family)}
+  .badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:#081124;border-radius:4px;padding:1px 6px;vertical-align:middle}
+  .b-proven.badge,.b-strong.badge,.b-probable.badge,.b-unproven.badge,.b-family.badge{color:#fff}
+  .tree-tools{
+    margin:10px 0 2px;
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+  }
+  .tree-tools input{
+    flex:1;
+    min-width:240px;
+    border-radius:10px;
+    border:1px solid var(--line);
+    background:#0c1427;
+    color:var(--ink);
+    padding:9px 11px;
+    outline:none;
+  }
+  .tree-tools button{
+    border:1px solid var(--line);
+    background:var(--card2);
+    color:var(--ink);
+    border-radius:10px;
+    padding:9px 11px;
+    cursor:pointer;
+  }
+  /* tree */
+  .treewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:linear-gradient(180deg,#0f172b,#101a2f);padding:18px;margin-top:8px}
+  .node{display:flex;align-items:center}
+  .parents{display:flex;flex-direction:column;justify-content:center;position:relative;padding-left:20px}
+  .parents::before{content:"";position:absolute;left:0;top:50%;width:13px;border-top:1px solid #3a4a74}
+  .parents>.node{position:relative}
+  .parents>.node::before{content:"";position:absolute;left:-13px;top:50%;width:13px;border-top:1px solid #3a4a74}
+  .parents>.node::after{content:"";position:absolute;left:-13px;border-left:1px solid #3a4a74}
+  .parents>.node:first-child::after{top:50%;bottom:0}
+  .parents>.node:last-child::after{top:0;bottom:50%}
+  .parents>.node:only-child::after{display:none}
+  .card{
+    width:178px;
+    margin:6px 0;
+    background:linear-gradient(160deg,var(--card),var(--card2));
+    border:1px solid var(--line);
+    border-left:6px solid var(--muted);
+    border-radius:10px;
+    padding:8px 10px;
+    cursor:pointer;
+    transition:box-shadow .15s,opacity .15s,transform .15s;
+  }
+  .card:hover,.card.sel{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 10px 22px rgba(0,0,0,.45);transform:translateY(-1px)}
+  .card.sel{outline:2px solid #d7e4ff}
+  .card .nm{font-weight:650;font-size:13.5px;line-height:1.25}
+  .card .dt{font-size:12px;color:var(--muted)}
+  .card .lk{font-size:11px;color:#b6c3e6;margin-top:2px}
+  .card.unknown{border-style:dashed;background:transparent;cursor:default;width:160px}
+  .card.unknown .nm{font-weight:500;color:var(--muted)}
+  .card.proof-dim,.card.search-dim{opacity:.22}
+  .p-proven{border-left-color:var(--proven)} .p-strong{border-left-color:var(--strong)} .p-probable{border-left-color:var(--probable)} .p-unproven{border-left-color:var(--unproven)} .p-family{border-left-color:var(--family)}
+  .lay{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;align-items:start}
+  @media (max-width:1080px){.lay{grid-template-columns:1fr}}
+  .panel{position:sticky;top:66px;background:linear-gradient(180deg,#131e35,#121a2e);border:1px solid var(--line);border-radius:12px;padding:16px 18px;max-height:760px;overflow:auto}
+  .panel h3{font-family:Georgia,serif;font-size:20px;margin:0 0 6px}
+  .panel ul{padding-left:18px;margin:6px 0}
+  .panel li{margin:4px 0}
+  .panel .why{font-size:13px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:8px 0}
+  .src{font-size:12.5px}
+  a{color:#90c1ff}
+  .siblings{font-size:13px;color:var(--muted);margin-top:8px}
+  /* stories */
+  .story{background:linear-gradient(180deg,#131e35,#111a2f);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+  .story h3{font-family:Georgia,serif;font-size:19px;margin:0 0 4px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+  @media (max-width:800px){.cols{grid-template-columns:1fr}}
+  .fact,.context{border-radius:8px;padding:10px 14px}
+  .fact{background:var(--fact);border:1px solid #244a3b}
+  .context{background:var(--context);border:1px solid #3e3560}
+  .fact h4,.context h4{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+  .fact h4{color:var(--proven)} .context h4{color:var(--family)}
+  .fact ul,.context ul{margin:0;padding-left:18px}
+  .fact li,.context li{margin:5px 0}
+  .ref{font-size:12px;white-space:nowrap}
+  table{border-collapse:collapse;width:100%;background:#0e182e;font-size:13.5px}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:#1a2746}
+  .note{background:#1e2535;border:1px solid #525f7f;border-radius:8px;padding:10px 14px;margin:10px 0;font-size:14px}
+  blockquote{margin:8px 0;padding:6px 12px;border-left:3px solid #455b88;background:#101a30;font-family:Georgia,serif}
+  footer{color:var(--muted);font-size:12.5px;padding:20px 24px 40px;max-width:1240px;margin:0 auto}
+</style>
+</head>
+<body>
+<header>
+  <div class="hero-shell">
+    <div class="eyebrow">Codex-style visual layout</div>
+    <h1>Family tree of Veerle Sophie Aysinghe de Vries</h1>
+    <div class="sub">Built from public Dutch archives (Open Archieven, Drents Archief, AlleGroningers, Delpher newspapers). Every person and every parent-child link carries a proof level. Click a person to see the documents. Research state: 27 December 2026 (maternal side added with information from your mother). Private file: it holds living family members, so it stays on this Mac.</div>
+    <div id="stats" class="stats"></div>
+  </div>
+</header>
+<nav>
+  <a href="#tree">Tree</a><a href="#stories">Branch stories</a><a href="#questions">Questions for the family</a><a href="#homonyms">Excluded look-alikes</a><a href="#sources">All sources</a><a href="#method">Rules used</a>
+</nav>
+<main>
+
+<section id="tree">
+  <h2>Tree</h2>
+  <div class="tree-tools">
+    <input id="person-filter" type="search" placeholder="Search by name, place, or note (for example: Dethmers, Lokhorst, Leer)">
+    <button id="reset-filter" type="button">Reset</button>
+  </div>
+  <div class="legend" id="legend"></div>
+  <div class="lay">
+    <div class="treewrap"><div id="tree-root"></div></div>
+    <aside class="panel" id="panel"><h3>Click a person</h3><p class="src">The panel shows what each document says, the proof level of the person, and the proof level of the link to their child.</p></aside>
+  </div>
+</section>
+
+<section id="stories">
+  <h2>Branch stories</h2>
+  <p class="sub">Each story has two strictly separate columns. <b>Fact</b> lists only what a document says about this family, with its source. <b>Context</b> describes the time and place from reference pages I opened; it says nothing about what an ancestor felt, saw or did.</p>
+  <div id="story-list"></div>
+</section>
+
+<section id="questions">
+  <h2>Questions only the family can answer</h2>
+  <p class="sub">These would turn the "probable" links into proven ones, or open the maternal side. Records of living people and births after 1925 are closed to the public, so family knowledge is the fastest route.</p>
+  <table>
+    <tr><th>#</th><th>Question</th><th>Why it matters</th></tr>
+    <tr><td>1</td><td>Was your father's mother called Sophia (Sophie, Fie) Lokhorst, born 27 December 1917 in Annen?</td><td>The 1951 notice names the mother only as "S J Lokhorst". One woman with those initials appears in Drenthe: Sophia Jakoba Lokhorst of Annen. A yes makes the whole Lokhorst and Beukinga line yours. Your middle name Sophie fits, but a name alone is no proof.</td></tr>
+    <tr><td>2</td><td>Did your father have two older half-sisters, Aaltje and Zwaantje Hooites (born 1940 and 1941)?</td><td>Sophia Jakoba was married to butcher Geert Hooites in 1939. A yes confirms question 1 at once.</td></tr>
+    <tr><td>3</td><td>What was your grandfather de Vries's first name (the "J.")? Where and when was he born, and what was his work?</td><td>"De Vries" is one of the most common Dutch surnames. Without a first name and birth year it is impossible to pick the right man.</td></tr>
+    <tr><td>4</td><td>Where did the de Vries family live in the 1950s and 1960s? Coevorden town, or a village like Schoonebeek or Dalen?</td><td>Tells me which population register and which local newspaper to search.</td></tr>
+    <tr><td>5</td><td>For your mother: was tante Diewer married to Hessel Jacob Schuth, a bank director? Is he the poet of the booklet?</td><td>The records show Sijbolt's sister Diewer Katharina Dethmers, a teacher, married him in Beerta in 1919. The booklet would confirm it.</td></tr>
+    <tr><td>6</td><td>For Jane: how are the Koningsteins (Maarten, Jan, Marieke, Geert) related? Which de Boer or van Leeuwen married a Koningstein?</td><td>Koningsteins from Den Helder appear in Velsen and Haarlem from 1904 on, and oma Neeltje Johanna van Leeuwen was born in Den Helder. No record links them yet.</td></tr>
+    <tr><td>7</td><td>For your mother or Jane: the Fafiani husband's first name and the year of that marriage, and the title of the Westerwolde families book.</td><td>Marriages after 1951 are closed to the public, so the Fafiani marriage can only come from family papers. The book could take the Dethmers line back further.</td></tr>
+    <tr><td>8</td><td>The family tree of your mother's father's side, Sijbolt's letter, and the papers about Jan Willem's work in Germany: could you photograph them?</td><td>An existing family tree can be checked against the records and added with proof levels. The German papers may give dates and the place he worked.</td></tr>
+    <tr><td>9</td><td>Would you like to see Jan Willem Dethmers's CABR file (Nationaal Archief 2.09.09, inv. 110957, dossier 710)?</td><td>It is scanned and can be viewed at the Nationaal Archief in The Hague and other places listed on oorlogvoorderechter.nl. Only the file itself says why he was investigated and how it ended. It may contain painful material; that is a family decision.</td></tr>
+  </table>
+  <div class="note"><b>A route you can take yourself:</b> if your grandparents died between 1939 and late 1994, the Centraal Bureau voor Genealogie (CBG) can supply their <i>persoonskaart</i> for a small fee. That card lists parents, spouses and children, and would settle questions 1 to 3 on paper. Jan Willem Dethmers (died 1974) and Neeltje Johanna van Leeuwen (died 1952) also fall in that window. For anyone who died after that, a family member can request the <i>persoonslijst</i>.</div>
+</section>
+
+<section id="homonyms">
+  <h2>Excluded look-alikes (homonyms)</h2>
+  <p class="sub">People with the same or similar names whom I checked and rejected, so they never slip into the tree.</p>
+  <table>
+    <tr><th>Look-alike</th><th>Why rejected</th></tr>
+    <tr><td>Jacob Willem Lokhorst, married Grietje Zandvoort, Anloo 1874</td><td>Different couple. Born about 1847 in Zevenaar, son of Reinier Lokhorst and Wijnandina Catharina Hendriksen. Probably a brother of your ancestor Jan Willem Lokhorst (same parents' names in a slightly different spelling), but he is not in your direct line, and the brother link is unproven.</td></tr>
+    <tr><td>Sofia Jacoba Lokhorst, born 1887 in Rijswijk (Gelderland), died 1971 in Rhenen</td><td>Same name, wrong generation and wrong region (Geldermalsen, Maurik). Too old to be the mother of a child born in 1951.</td></tr>
+    <tr><td>Trijntje Weenink-Dethmers, married J.W. Weenink in Gasselte, 1912; lived Pijntorenstraat 5, Haarlem</td><td>Your mother does not know her. Your mother's own Dethmers line runs through Blijham and Nieuw Scheemda; no link to Trijntje has been found, so she stays out.</td></tr>
+    <tr><td>Piet Dethmers (doctor, married Topy Glerum in Heemstede, 1937); Mrs Dethmers, Kleine Houtweg 22, Haarlem (1955)</td><td>Your mother does not know them. Dropped as leads.</td></tr>
+    <tr><td>Two men named Jan Willem: your father's brother Jan Willem de Vries and your mother's father Jan Willem Dethmers</td><td>Different people on different sides of the family. The shared first name is a coincidence of common Dutch naming.</td></tr>
+    <tr><td>Any "Jan Willem de Vries" in Coevorden notices 1947-1958</td><td>Searched the regional papers for your uncle's birth: no notice found that names him with parents J. de Vries and S.J. Lokhorst. Other men called Jan Willem de Vries exist in Drenthe and are not used.</td></tr>
+  </table>
+</section>
+
+<section id="sources">
+  <h2>All sources</h2>
+  <p class="sub">Only records and pages I opened and read. Deed links go to the archive's own record page, where you can see the index and, for most, the scan.</p>
+  <div id="source-list"></div>
+</section>
+
+<section id="method">
+  <h2>Rules used</h2>
+  <table>
+    <tr><th>Level</th><th>Meaning</th></tr>
+    <tr><td><span class="badge b-proven">Proven</span></td><td>A civil record (birth, marriage, death, population register) I opened states it directly.</td></tr>
+    <tr><td><span class="badge b-strong">Strong</span></td><td>A contemporary printed source (newspaper civil-register column) states it. The deed itself is still closed by privacy rules.</td></tr>
+    <tr><td><span class="badge b-probable">Probable</span></td><td>Several independent clues fit (name, age, region, timing), and nothing contradicts it, but no document ties it directly.</td></tr>
+    <tr><td><span class="badge b-family">Family</span></td><td>Told by you. Recorded as given, not checked against a document.</td></tr>
+    <tr><td><span class="badge b-unproven">Lead</span></td><td>A hypothesis or a name worth checking. Never drawn into the tree.</td></tr>
+  </table>
+  <ul>
+    <li><b>Never invent a link.</b> Where a parent is unknown, the tree shows an empty box.</li>
+    <li><b>Homonyms.</b> Same name is never enough: age, place, spouse and parents must all fit. Rejected look-alikes are listed above.</li>
+    <li><b>Records can disagree.</b> Reinier Lokhorst's birth deed (1879) calls his father "Willem"; the marriage deed of 1875 and Reinier's own marriage deed of 1904 say "Jan Willem". The mother, Sophia Bruining, is the same in both, so they are one man. Ages in death deeds are reported by informants and can be a year off.</li>
+    <li><b>Privacy.</b> Dutch births are public after 100 years, marriages after 75, deaths after 50. That is why the generations after about 1925 rest on newspapers and on your answers.</li>
+  </ul>
+</section>
+</main>
+<footer>Compiled with Claude from public archives. Proof levels reflect the state of research on 26 December 2026. Nothing in the Context columns is a claim about an individual ancestor.</footer>
+
+<script>
+const DA = id => "https://www.drentsarchief.nl/onderzoeken/genealogie/zoeken/deeds/" + id;
+const KB = id => "https://resolver.kb.nl/resolve?urn=" + id;
+const AG = id => "http://allegroningers.nl/zoeken-op-naam/deeds/" + id;
+const OA = (a,id) => "https://www.openarchieven.nl/" + a + ":" + id + "/en";
+const SRC = {
+  n1951:{t:"Emmer Courant, 23-02-1951, Burgerlijke Stand Coevorden 15-22 Febr.", u:KB("MMGEM01:163337023:mpeg21:a00065"), k:"newspaper",
+    q:"COEVORDEN, 15-22 Febr. Geboren: Willem Jan z v J de Vries en S J Lokhorst"},
+  b1917:{t:"Birth deed, Anloo 1917 nr 140: Sophia Jakoba Lokhorst", u:DA("c600b3fd-cbee-b21c-c7a6-7bb24959c506"), k:"deed",
+    q:"Child Sophia Jakoba Lokhorst, born 27-12-1917 Annen. Father Reinier Lokhorst, arbeider, 38. Mother Aaltje Beukinga."},
+  bev:{t:"Population register (bevolkingsregister) Anloo: Lokhorst household", u:DA("7079965e-96a6-4561-8723-f32d49cff929"), k:"deed"},
+  m1939:{t:"Marriage deed, Anloo 10-05-1939: Geert Hooites x Sophia Jakoba Lokhorst", u:DA("6d9af761-e524-ac35-5a6e-c4a989a1f8a8"), k:"deed",
+    q:"Groom Geert Hooites, slager, 28, born Slochteren, son of Hendrik Hooites (deceased) and Zwaantje Deuntje. Bride Sophia Jakoba Lokhorst, dienstbode, 21, living in Anloo. Bride's father Reinier Lokhorst, landarbeider."},
+  bHooites:{t:"Birth deed, Slochteren 25-12-1910: Geert Hooites", u:"http://allegroningers.nl/zoeken-op-naam/deeds/b26866bf-e9af-f29f-1c0c-25d594427cc2", k:"deed"},
+  n1940:{t:"De Noord-Ooster, 20-02-1940, civil register Anloo (birth of Aaltje Hooites)", u:KB("MMVEEN01:000086022:mpeg21:a0036"), k:"newspaper"},
+  n1941:{t:"De Noord-Ooster, 07-10-1941, civil register (birth of Zwaantje Hooites)", u:KB("MMVEEN01:000083498:mpeg21:a0052"), k:"newspaper"},
+  n1941b:{t:"Agrarisch Nieuwsblad, 08-10-1941, civil register Anloo (same birth)", u:KB("ddd:010892710:mpeg21:a0046"), k:"newspaper",
+    q:"BURGERLIJKE STANDEN ANLOO. Geb.: Zwaantje d/v G. Hooites en S J. Lokhorst."},
+  b1879:{t:"Birth deed, Anloo 1879: Reinier Lokhorst, born 6-1-1879 Eext", u:DA("904aee55-2bac-4c63-8339-5dacb1067c8f"), k:"deed",
+    q:"Father Willem Lokhorst, 27, tolgaarder. Mother Sophia Bruining."},
+  m1904:{t:"Marriage deed, Anloo 12-11-1904: Reinier Lokhorst x Aaltje Beukinga", u:DA("1a5398cb-4563-4c0f-9e1a-2352c62107ba"), k:"deed",
+    q:"Groom Reinier Lokhorst, arbeider, 25, born Anloo; father Jan Willem Lokhorst, arbeider; earlier wife Grietje Elling (divorced). Bride Aaltje Beukinga; father Roelof Beukinga, winkelier; mother Grietje Geerts; earlier husband Bernard Klouwen (divorced). Note: recognition of 1 child."},
+  d1965:{t:"Death deed, Assen 25-08-1965: Reinier Lokhorst, 86", u:DA("9fca97ad-96b4-115d-0160-704652692c80"), k:"deed"},
+  n1965:{t:"Nieuwsblad van het Noorden, 27-08-1965: neighbours' death notice for R. Lokhorst", u:KB("ddd:010870011:mpeg21:a0231"), k:"newspaper",
+    q:"Placed by the neighbours, Annerstreek, Annen."},
+  b1875:{t:"Birth deed, Anloo 1875: Aaltje Beukinga, born 9-7-1875 Annen", u:DA("5fcb73ea-0bd5-4a73-af8c-0958edee41d6"), k:"deed",
+    q:"Father Roelof Beukinga, arbeider, 42. Mother Grietje Geerts."},
+  d1970:{t:"Death deed, 11-04-1970 De Wijk: Aaltje Beukinga", u:DA("df8bf38e-4f46-fe99-f77d-048861537e4d"), k:"deed"},
+  m1875:{t:"Marriage deed, Anloo 21-08-1875: Jan Willem Lokhorst x Sophia Bruining", u:DA("d8b0c402-3fe7-4750-95c9-650a956fe33a"), k:"deed",
+    q:"Groom Jan Willem Lokhorst, boerenknecht, 24, born Oldebroek; parents Reinder Lokhorst and Wijnandina Hendriks. Bride Sophia Bruining, arbeidster, 21, born Anloo; parents Frederik Christiaans Bruining and Jakobje Stel."},
+  d1931:{t:"Death deed, Zuidlaren 1931: Jan Willem Lokhorst, died 11-2-1931 Schuilingsoord, 80", u:DA("4359f7c0-8a44-c12d-fcae-dda4cc788b23"), k:"deed"},
+  d1943:{t:"Death deed, Zuidlaren 1943: Sophia Bruining, died 5-3-1943 Schuilingsoord, 88", u:DA("575bf006-b04b-5993-53b1-63781deb26fe"), k:"deed"},
+  m1870:{t:"Marriage deed, Anloo 14-05-1870: Roelof Beukinga x Grietje Geerts", u:DA("ced80974-0dc6-4a20-b008-10004b569cdf"), k:"deed",
+    q:"Groom Roelof Beukinga, arbeider, 37, born Anloo; parents Roelof Beukinga and Aaltien Kremer. Bride Grietje Geerts, dienstmaagd, 25, born Haren; parents Andries Geerts and Elisabet Baving."},
+  d1916:{t:"Death deed, Anloo 1916: Roelof Beukinga, died 1-12-1916, 83", u:DA("cb24e9a7-321c-4c3b-80a6-7a7ab33fac6e"), k:"deed"},
+  d1926:{t:"Death deed, Anloo 1926: Grietje Geerts, died 29-6-1926, 81, born Haren", u:DA("554b778f-c3e4-4335-aef4-4080ef01e528"), k:"deed"},
+  n1959:{t:"Nieuwsblad van het Noorden, April 1959: death notice Hendrik Jan Dethmers (family: T. Weenink-Dethmers, Haarlem)", u:KB("ddd:010678158:mpeg21:a0109"), k:"newspaper"},
+  ag_b1907:{t:"Birth deed, Wedde 1907: Jan Willem Dethmers, born 10-4-1907 Blijham", u:AG("3ca060df-82d1-c572-8e29-29cde0f2d172"), k:"deed",
+    q:"Child Jan Willem Dethmers, born 10-4-1907 Blijham gem. Wedde. Father Sijbolt Dethmers, 29 jaar, brievengaarder. Mother Grietje Kuilman."},
+  ag_d1974:{t:"Death record, Winschoten 01-06-1974: Jan Willem Dethmers", u:AG("0ca4819c-1581-e3a9-2345-715bb0dbf98c"), k:"deed",
+    q:"Deceased Jan Willem Dethmers, born 10-4-1907 Wedde. Father Sijbolt Dethmers, mother Grietje Kuilman. Echtgenote (wife): Antje de Boer. Also named in the index: Anna Margaretha Wissmann (role not stated)."},
+  ag_b1904:{t:"Birth deed, Wedde 1904: Aaltje Dethmers, born 9-3-1904 Blijham", u:AG("15f7d28e-05d8-3ab9-aa50-09a7e709f7df"), k:"deed",
+    q:"Father Sijbolt Dethmers, 26 jaar, brievengaarder. Mother Grietje Kuilman."},
+  oa_m1935:{t:"Marriage deed, Oisterwijk 31-08-1935: Jules Joseph Marie Gimbrere x Aaltje Dethmers", u:OA("bhi","84d26a6c-9356-41ac-cb83-93d905951dcf"), k:"deed",
+    q:"Groom Jules Joseph Marie Gimbrere, 49, born Tilburg; parents Alexander Mathias Gimbrere and Adriana Elisabeth Govers. Remark: widower of Othilie Bahlman, earlier widower of Elisabeth Hendrina Aghina. Bride Aaltje Dethmers, 31, born Wedde; parents Sijbolt Dethmers and Grietje Kuilman."},
+  ag_m1901:{t:"Marriage deed, Hoogezand 14-11-1901: Sijbolt Dethmers x Grietje Kuilman", u:AG("d421dc9e-bbab-681c-5cfe-dee6029e6b1e"), k:"deed",
+    q:"Groom Sijbolt Dethmers, 23, born Nieuw Scheemda, brievengaarder; parents Hessel Dethmers and Aaltje Derksema. Bride Grietje Kuilman, 25, born Windeweer gem. Hoogezand; parents Jan Willems Kuilman (also written Johannes Keuleman) and Aaltje van der Huizen."},
+  ag_b1878:{t:"Birth deed, Scheemda 1878: Sijbolt Dethmers, born 5-3-1878 Nieuw Scheemda", u:AG("f36025c4-ccba-850f-a53d-755b8d9950a0"), k:"deed",
+    q:"Father Hessel Dethmers, 31 jaar, landbouwer. Mother Aaltje Derksema."},
+  ag_d1953:{t:"Death record (registered in Groningen, died elsewhere): Sijbolt Dethmers, died 7-5-1953 Amersfoort, 75", u:AG("eaea2564-3860-730a-0b26-61178475f438"), k:"deed",
+    q:"Born Scheemda. Parents Hessel Dethmers and Aaltje Derksema."},
+  ag_d1938:{t:"Death deed, Wedde 22-04-1938: Grietje Kuilman, 62", u:AG("4263e1ed-db98-8024-fbab-a710e166dce6"), k:"deed",
+    q:"Born Hoogezand. Parents Jan Willems Kuilman and Aaltje van der Huizen."},
+  ag_b1892:{t:"Birth deed, Scheemda 1892: Diewer Katharina Dethmers, born 7-4-1892 Nieuw Scheemda", u:AG("c5c9628d-a18a-7d4f-a994-2e2673c25f36"), k:"deed",
+    q:"Father Hessel Dethmers, 46 jaar, landbouwer. Mother Aaltje Derksema."},
+  ag_m1919:{t:"Marriage deed, Beerta 20-08-1919: Hessel Jacob Schuth x Diewer Katharina Dethmers", u:AG("cd6954b1-5cc5-774e-c1d2-50bceafce0c7"), k:"deed",
+    q:"Groom Hessel Jacob Schuth, 28, born Finsterwolde, bankdirecteur; parents Gerard Egbertus Schuth (gemeenteveldwachter) and Martje Plat. Bride Diewer Katharina Dethmers, 27, born Nieuw Scheemda, onderwijzeres (teacher); parents Hessel Dethmers and Aaltje Derksema."},
+  ag_m1875:{t:"Marriage deed, Beerta 30-03-1875: Hessel Dethmers x Aaltje Derksema", u:AG("fef5948a-e296-8140-2899-20503120a4c2"), k:"deed",
+    q:"Groom Hessel Dethmers, 28, born Nieuwolda, landbouwer; parents Sijbolt Hessels Dethmers (landbouwer) and Diever Jans Dethmers. Bride Aaltje Derksema, 22, born Beersterhogen gem. Beerta; parents Sieto Roberts Derksema and Harberdina Reinnink (landbouwersche)."},
+  ag_d1897:{t:"Death deed, Beerta 27-08-1897: Hessel Dethmers, 50", u:AG("02a11454-d2ae-e3c9-463e-94cf5caa9bdd"), k:"deed",
+    q:"Born Nieuwolda, logementhouder (innkeeper). Parents Sijbolt Hessels Dethmers and Diever Jans Dethmers. Partner Aaltje Derksema."},
+  oa_vl1921:{t:"Population register Vlissingen 1921-1938: household of Alke de Boer", u:OA("zar","162DF4C3-9145-4A87-8A55-7CA618B71B65"), k:"deed",
+    q:"Alke de Boer, born 13-12-1891 Vlieland. Neeltje Johanna van Leeuwen, born 12-09-1897. Children: Antje, born 07-10-1917 Velsen; Willem, born 09-08-1919 Den Helder; Alke, born 23-01-1922 Den Helder; Neeltje Johanna, born 21-09-1923; Johanna, born 01-12-1936 Vlissingen."},
+  oa_m1917:{t:"Marriage deed, Velsen 01-03-1917: Alke de Boer x Neeltje Johanna van Leeuwen", u:OA("nha","67A2A5C0-104D-4C4B-93BC-FE9143DAC4A4"), k:"deed",
+    q:"Groom Alke de Boer, 25, born Vlieland, loodsleerling (apprentice pilot); parents Jan de Boer (loods, pilot) and Antje Bruin. Bride Neeltje Johanna van Leeuwen, 19, born Den Helder; parents Willem van Leeuwen and Johanna de Groot."},
+  oa_m1942:{t:"Marriage deed, Amsterdam 23-06-1942: Jan Hendrik Augustus Molleman x Antje de Boer", u:OA("nha","13A3A7AD-E25E-4684-ABEC-B1AE642A4924"), k:"deed",
+    q:"Groom Jan Hendrik Augustus Molleman, 31, born Amsterdam, slager (butcher); parents Dirk Molleman (slager) and Geertruida Vreeken. Bride Antje de Boer, 24, born Velsen; parents Alke de Boer (rijksloods) and Neeltje Johanna van Leeuwen. Remark: divorce 25-02-1950."},
+  oa_m1942b:{t:"Marriage deed, Amsterdam 10-11-1942: Pieter Velthuijsen x Neeltje Johanna de Boer", u:OA("nha","4C9C3078-43D3-46FE-AE95-6CAD9B8CE67C"), k:"deed",
+    q:"Bride Neeltje Johanna de Boer, 19, born Velsen; parents Alke de Boer (loods) and Neeltje Johanna van Leeuwen. Groom Pieter Velthuijsen, 25, scheepsbouwer, born Oostzaan."},
+  oa_d1952:{t:"Death record, Egmond aan Zee 30-09-1952: Neeltje Johanna van Leeuwen, 55", u:OA("nha","A53B4677-ABC1-4C77-A38F-4C885FB4F5DC"), k:"deed",
+    q:"Born Den Helder. Partner Alke de Boer. Parents Willem van Leeuwen and Johanna de Groot."},
+  na_leer1:{t:"Nationaal Archief, Rode Kruis Arbeidsinzet (2.19.323, inv. 565), Kreis Leer: list of Dutch nationals in Leer, 1945-1946", u:"https://www.nationaalarchief.nl/onderzoeken/index/nt00475/AE764814", k:"deed",
+    q:"Dethmers | Jan Willem | Kraftf. [Kraftfahrer, driver] | 10.4.07 | Welve [misreading of Wedde] | Niederlande | Leer | Aug.Str. 21 | gemeldet am 4.6.45"},
+  na_leer2:{t:"Same list, second copy (inv. 565)", u:"https://www.nationaalarchief.nl/onderzoeken/index/nt00475/AE764778", k:"deed"},
+  na_asch:{t:"Nationaal Archief, Rode Kruis Arbeidsinzet (2.19.323, inv. 426), Kreis Aschendorf-Hümmling: Allgemeine Ortskrankenkasse (health insurance) list, Papenburg", u:"https://www.nationaalarchief.nl/onderzoeken/index/nt00475/AE489117", k:"deed",
+    q:"Arbeitgeber [employer]: Landratsamt, Aschendorf. 547 | Dethmers | Jan | 10.4.07 | Holländer | Austrittstag [date left]: -"},
+  cabr:{t:"Oorlog voor de Rechter (CABR name list, Nationaal Archief 2.09.09): Jan Willem Dethmers", u:"https://oorlogvoorderechter.nl/verdachte/?id=386876", k:"deed",
+    q:"Jan Willem Dethmers is onderzocht. De zaak is afgehandeld door een speciale openbaar aanklager. Geboren Wedde, 10 april 1907. Woonplaats Leer (DE). Inventarisnummer 110957 (dossier 710), gescand. Betrokken instelling: Procureur-Fiscaal te Groningen."},
+  hga1913:{t:"Haags Gemeentearchief, population register (gezinskaarten 1913-1939): Jan Willem Dethmers, born 10-04-1907 Wedde", u:"https://hdl.handle.net/21.12124/B153BC0B23B547CA8D7C9FBAD2AF9876", k:"deed"},
+  n1923:{t:"Winschoter Courant, 21-04-1923: agenda of Wedde council", u:KB("MMRHCG03:163457046:mpeg21:a00030"), k:"newspaper",
+    q:"Eedsaflegging S. Dethmers, benoemd Gemeente Ontvanger"},
+  n1941:{t:"Winschoter Courant, 16-01-1941: police court", u:KB("MMRHCG03:163510007:mpeg21:a00086"), k:"newspaper",
+    q:"Hij had de gemeente-ontvanger van Wedde, de heer S. Dethmers beleedigd, omdat deze hem een dwangbevel had gezonden, wegens het niet voldoen der hondenbelasting."},
+  n1928:{t:"Het Centrum, 23-11-1928: university exams Groningen", u:KB("ddd:010002712:mpeg21:a0043"), k:"newspaper",
+    q:"bevorderd tot arts ... mej. A. Dethmers geboren te Wedde."},
+  n1929:{t:"Overijsselsch Dagblad, 16-04-1929: Hellendoorn", u:KB("MMKB23:003553034:mpeg21:a00026"), k:"newspaper",
+    q:"Tot arts aan het Volkssanatorium alhier is benoemd mej. A. Dethmers te Groningen."},
+  na_ctx:{t:"Nationaal Archief: Zelf zoeken naar Nederlandse tewerkgestelden uit de Tweede Wereldoorlog", u:"https://www.nationaalarchief.nl/onderzoeken/nieuws/zelf-zoeken-naar-nederlandse-tewerkgestelden-uit-de-tweede-wereldoorlog", k:"context"},
+  w_blijham:{t:"Wikipedia (nl): Blijham", u:"https://nl.wikipedia.org/wiki/Blijham", k:"context"},
+  w_ijmuiden:{t:"Wikipedia (nl): IJmuiden", u:"https://nl.wikipedia.org/wiki/IJmuiden", k:"context"},
+  w_annen:{t:"Wikipedia (nl): Annen", u:"https://nl.wikipedia.org/wiki/Annen", k:"context"},
+  w_esdorp:{t:"Wikipedia (nl): Esdorp", u:"https://nl.wikipedia.org/wiki/Esdorp", k:"context"},
+  w_crisis:{t:"Wikipedia (nl): Landbouwcrisis (1878-1895)", u:"https://nl.wikipedia.org/wiki/Landbouwcrisis_(1878-1895)", k:"context"},
+  w_dienst:{t:"Wikipedia (nl): Dienstbode", u:"https://nl.wikipedia.org/wiki/Dienstbode", k:"context"},
+  w_amherst:{t:"Wikipedia (en): Operation Amherst", u:"https://en.wikipedia.org/wiki/Operation_Amherst", k:"context"},
+  w_coev:{t:"Wikipedia (nl): Coevorden (stad)", u:"https://nl.wikipedia.org/wiki/Coevorden_(stad)", k:"context"},
+};
+
+// p = proof of identity; lp = proof of the link to the child shown in the tree
+const P = {
+  veerle:{n:"Veerle Sophie Aysinghe de Vries", d:"b. 1991, Venlo", p:"family", living:true,
+    f:[["Born 18-08-1991 in Venlo (told by you).",[]]], parents:["willemjan","margriet"]},
+  willemjan:{n:"Willem Jan de Vries", d:"b. 14-02-1951, Coevorden", p:"strong", lp:"family", living:true,
+    f:[["Birth registered in Coevorden in the week 15-22 February 1951, son of J. de Vries and S.J. Lokhorst. Your date of 14 February falls in that week.",["n1951"]],
+       ["Your father. He would be 75 now, which matches your sense that he is older than 72.",[]]],
+    why:"Strong: the civil-register column of the Emmer Courant names a boy Willem Jan born in Coevorden that week to J. de Vries and S.J. Lokhorst. The birth deed itself stays closed until 2052.",
+    sib:"Brother (told by you): Jan Willem de Vries, born in Coevorden, a little younger. No notice found yet. Half-sisters, if question 1 holds: Aaltje Hooites (b. 1940) and Zwaantje Hooites (b. 1941).",
+    parents:["jdevries","sjl"]},
+  margriet:{n:"Margriet Alida Sijboldine Dethmers", d:"b. 22-05-1959, Haarlem", p:"family", lp:"family", living:true,
+    f:[["Born 22-05-1959 in Haarlem (told by you and by her).",[]],
+       ["Daughter of Jan Willem Dethmers and Antje de Boer (told by her). Born while her mother was still formally married to Fafiani, and later legitimised by her own father; she holds the papers.",[]]],
+    why:"Recorded as she gave it. Her birth deed is closed until 2060. Supporting evidence: the 1974 death record of Jan Willem Dethmers names his wife as Antje de Boer, and her middle name Sijboldine echoes her grandfather Sijbolt Dethmers. Correction: Dethmers is her father's surname, so the earlier idea of a Dethmers grandmother is dropped.",
+    sib:"Half-sisters (told by her): Frieda and Joke, born during Antje's marriage to Molleman; Hettie, born during the marriage to Fafiani; and on her father's side Grietje (born around 1948, since deceased), daughter of Anna Margaretha Wissmann.",
+    parents:["jwd","antje"]},
+  jdevries:{n:"J. de Vries", d:"living in 1951 (Coevorden area)", p:"strong", lp:"strong",
+    f:[["Named as father of Willem Jan, Coevorden, February 1951. Only the initial J. is printed.",["n1951"]],["No pre-1951 de Vries x Lokhorst marriage is indexed in Coevorden or Anloo.",[]]],
+    why:"Strong as the father named in the notice. First name, birth and parents unknown, so no further generation can be added without family input (question 3).",
+    parents:["u1","u2"]},
+  sjl:{n:"Sophia Jakoba Lokhorst", d:"b. 27-12-1917, Annen", p:"proven", lp:"probable",
+    f:[["Born 27-12-1917 in Annen (municipality Anloo), daughter of Reinier Lokhorst and Aaltje Beukinga.",["b1917","bev"]],
+       ["Dienstbode (domestic servant), 21, living in Anloo, when she married butcher Geert Hooites on 10-05-1939.",["m1939","bHooites"]],
+       ["Mother of Aaltje Hooites (born Feb 1940, Anloo) and Zwaantje Hooites (born Oct 1941, Anloo).",["n1940","n1941","n1941b"]],
+       ["'S J Lokhorst' is named as mother of Willem Jan de Vries, Coevorden 1951.",["n1951"]]],
+    why:"Her own life up to 1941 is proven. The link to your father is PROBABLE: the 1951 notice gives only the initials S.J., and she is the only S.J. Lokhorst of the right age found in Drenthe. Not yet found: a divorce from Geert Hooites or his death, and a marriage to J. de Vries. Questions 1 and 2 settle it.",
+    parents:["reinier","aaltje"]},
+  jwd:{n:"Jan Willem Dethmers", d:"1907 Blijham - 1974 Winschoten", p:"proven", lp:"family",
+    f:[["Born 10-4-1907 in Blijham (municipality Wedde), son of Sijbolt Dethmers, brievengaarder, and Grietje Kuilman.",["ag_b1907"]],
+       ["Died 1-6-1974 in Winschoten. The death record names his wife as Antje de Boer.",["ag_d1974"]],
+       ["Registered in The Hague (family cards 1913-1939).",["hga1913"]],
+       ["First marriage to Anna Margaretha Wissmann, a German woman, named in his 1974 death record. From your mother: they had a daughter, Grietje, born around 1948 (since deceased), and the marriage was dissolved under pressure from his father.",["ag_d1974"]],
+       ["Wartime Germany: on the health-insurance list of Kreis Aschendorf-Hümmling (Papenburg) as 'Dethmers, Jan, 10.4.07, Holländer', employer Landratsamt Aschendorf.",["na_asch"]],
+       ["In Leer (East Frisia) on a 1945-1946 list of Dutch nationals: driver (Kraftfahrer), Augustenstraße 21, registered there on 4 June 1945.",["na_leer1","na_leer2"]],
+       ["After the war he was investigated by the special courts system; the case was handled by the special prosecutor (Procureur-Fiscaal) in Groningen. The file (CABR, inventory 110957, dossier 710) is scanned.",["cabr"]]],
+    why:"His own life is proven. That he is your mother's father comes from her, with legitimation papers in the family; the 1974 record naming Antje de Boer as his wife supports it. The German lists match his exact birth date. Your mother knows his stay in Germany as Arbeitseinsatz (forced labour). The lists show where he worked and lived, but not when or how he came to Germany. The CABR file says he was investigated; this page does not say what for or with what outcome, because I have not read the file.",
+    sib:"Sister: Aaltje Dethmers (b. 1904 Blijham), qualified as a doctor in Groningen in 1928 and was appointed doctor at the Volkssanatorium in Hellendoorn in 1929 [newspapers]; your mother knows her as a lung doctor. She married Jules Joseph Marie Gimbrere in Oisterwijk in 1935 [proven]. Your mother says Anna Gimbrere comes from that branch (not checked).",
+    parents:["sijbolt","grietjek"]},
+  antje:{n:"Antje de Boer", d:"b. 7-10-1917, Velsen (IJmuiden)", p:"proven", lp:"family",
+    f:[["Born 07-10-1917 in Velsen, eldest child of Alke de Boer and Neeltje Johanna van Leeuwen; in the family's Vlissingen register, 1921-1938.",["oa_vl1921"]],
+       ["Married Jan Hendrik Augustus Molleman, a butcher, in Amsterdam on 23-06-1942, aged 24. Divorced 25-02-1950.",["oa_m1942"]],
+       ["Later married to a Fafiani (told by your mother; marriages after 1951 are closed). Named as wife of Jan Willem Dethmers at his death in 1974.",["ag_d1974"]],
+       ["Your mother says the four daughters spent time in a children's home in Egmond. Jane knows more.",[]]],
+    why:"Proven: birth date and parents from the population register, matching your mother's date exactly. Link to your mother: told by her.",
+    sib:"Siblings (proven, Vlissingen register; names as your mother knows them): Willem 'Wim' (b. 1919 Den Helder), Alke (b. 1922 Den Helder), Neeltje Johanna 'Nel' (b. 1923, married Pieter Velthuijsen in Amsterdam, 1942), Johanna 'Jopie' (b. 1936 Vlissingen, living in America).",
+    parents:["alke","neeltje"]},
+  sijbolt:{n:"Sijbolt Dethmers", d:"1878 Nieuw Scheemda - 1953 Amersfoort", p:"proven", lp:"proven",
+    f:[["Born 5-3-1878 in Nieuw Scheemda, son of Hessel Dethmers, landbouwer (farmer), and Aaltje Derksema.",["ag_b1878"]],
+       ["Brievengaarder (keeper of a local post office) when he married Grietje Kuilman in Hoogezand on 14-11-1901, aged 23.",["ag_m1901"]],
+       ["Still brievengaarder in Blijham at the births of Aaltje (1904) and Jan Willem (1907).",["ag_b1904","ag_b1907"]],
+       ["'S. Dethmers' was sworn in as gemeente-ontvanger (municipal tax collector) of Wedde in April 1923, and still held the post in January 1941.",["n1923","n1941"]],
+       ["Died 7-5-1953 in Amersfoort, aged 75.",["ag_d1953"]]],
+    why:"Proven father of Jan Willem: named in his birth and death records. The newspapers give only the initial S.; your mother confirms that her grandfather was the gemeenteontvanger, so that identification is strong. She remembers him as 'opa Sijbolt', has a letter from him, and says he pressed for the dissolution of his son's first marriage.",
+    sib:"Sister: Diewer Katharina Dethmers (b. 1892 Nieuw Scheemda), a teacher, married bank director Hessel Jacob Schuth in Beerta in 1919 [proven]. Very likely your mother's 'tante Diewer'.",
+    parents:["hessel","aaltjed"]},
+  grietjek:{n:"Grietje Kuilman", d:"c.1876 Windeweer - 1938 Wedde", p:"proven", lp:"proven",
+    f:[["Born in Windeweer (Hoogezand), 25 at her marriage in 1901, daughter of Jan Willems Kuilman and Aaltje van der Huizen.",["ag_m1901"]],
+       ["Died 22-4-1938 in Wedde, aged 62.",["ag_d1938"]]],
+    why:"Proven mother of Jan Willem: named in his birth and death records. Her name Grietje may echo in your mother's first name Margriet (a suggestion only).",
+    parents:["jwk","avdh"]},
+  hessel:{n:"Hessel Dethmers", d:"c.1847 Nieuwolda - 1897 Beerta", p:"proven", lp:"proven",
+    f:[["Landbouwer (farmer), 28, born Nieuwolda, when he married Aaltje Derksema in Beerta on 30-3-1875.",["ag_m1875"]],
+       ["Landbouwer at the births of Sijbolt (1878) and Diewer Katharina (1892) in Nieuw Scheemda.",["ag_b1878","ag_b1892"]],
+       ["Died 27-8-1897 in Beerta, aged 50, described as logementhouder (innkeeper).",["ag_d1897"]]],
+    why:"Proven father of Sijbolt: named in his birth, marriage and death records.",
+    parents:["sijbolths","dieverjans"]},
+  aaltjed:{n:"Aaltje Derksema", d:"c.1853 Beersterhogen", p:"proven", lp:"proven",
+    f:[["Born in Beersterhogen (Beerta), 22 at her marriage in 1875, daughter of Sieto Roberts Derksema and Harberdina Reinnink, landbouwersche (farmer's wife).",["ag_m1875"]],
+       ["Mother of Sijbolt (1878) and Diewer Katharina (1892).",["ag_b1878","ag_b1892"]]],
+    why:"Proven mother of Sijbolt. Death not yet looked up.",
+    parents:["sieto","harberdina"]},
+  sijbolths:{n:"Sijbolt Hessels Dethmers", d:"named 1875, 1897", p:"proven", lp:"proven", f:[["Landbouwer, named as father of the groom in 1875 and as father in Hessel's death record of 1897.",["ag_m1875","ag_d1897"]]], why:"Name and occupation only. His name was passed down to his grandson Sijbolt (1878) and to your mother's middle name Sijboldine.", parents:[]},
+  dieverjans:{n:"Diever Jans Dethmers", d:"named 1875, 1897", p:"proven", lp:"proven", f:[["Named as mother of the groom in 1875 and in Hessel's death record of 1897.",["ag_m1875","ag_d1897"]]], why:"Name only. Her first name returns in her granddaughter Diewer Katharina (1892), your mother's 'tante Diewer'.", parents:[]},
+  sieto:{n:"Sieto Roberts Derksema", d:"named 1875", p:"proven", lp:"proven", f:[["Named as father of the bride in 1875.",["ag_m1875"]]], why:"Name only.", parents:[]},
+  harberdina:{n:"Harberdina Reinnink", d:"named 1875", p:"proven", lp:"proven", f:[["Named as mother of the bride in 1875, landbouwersche.",["ag_m1875"]]], why:"Name only.", parents:[]},
+  jwk:{n:"Jan Willems Kuilman", d:"named 1901, 1938", p:"proven", lp:"proven", f:[["Named as father of the bride in 1901 (also written Johannes Keuleman) and in Grietje's death record of 1938.",["ag_m1901","ag_d1938"]]], why:"Name only. His name returns in his grandson Jan Willem Dethmers (1907).", parents:[]},
+  avdh:{n:"Aaltje van der Huizen", d:"named 1901, 1938", p:"proven", lp:"proven", f:[["Named as mother of the bride in 1901 and in Grietje's death record of 1938.",["ag_m1901","ag_d1938"]]], why:"Name only. Her name returns in her granddaughter Aaltje Dethmers (1904).", parents:[]},
+  alke:{n:"Alke de Boer", d:"b. 13-12-1891, Vlieland", p:"proven", lp:"proven",
+    f:[["Born 13-12-1891 on Vlieland.",["oa_vl1921"]],
+       ["Loodsleerling (apprentice pilot), 25, son of pilot Jan de Boer and Antje Bruin, when he married Neeltje Johanna van Leeuwen in Velsen on 1-3-1917.",["oa_m1917"]],
+       ["Living in Vlissingen 1921-1938 with his family. Described as loods and rijksloods (state pilot) in 1942.",["oa_vl1921","oa_m1942","oa_m1942b"]],
+       ["Named as partner at Neeltje Johanna's death, Egmond aan Zee 1952.",["oa_d1952"]]],
+    why:"Proven father of Antje: register and her 1942 marriage deed.",
+    parents:["jdb","abruin"]},
+  neeltje:{n:"Neeltje Johanna van Leeuwen", d:"1897 Den Helder - 1952 Egmond aan Zee", p:"proven", lp:"proven",
+    f:[["Born 12-9-1897 in Den Helder, daughter of Willem van Leeuwen and Johanna de Groot.",["oa_vl1921","oa_m1917"]],
+       ["Married Alke de Boer in Velsen on 1-3-1917, aged 19.",["oa_m1917"]],
+       ["Died 30-9-1952 in Egmond aan Zee, aged 55.",["oa_d1952"]]],
+    why:"Proven mother of Antje. Your mother remembers her as 'oma van Leeuwen'.",
+    parents:["wvl","jdg"]},
+  jdb:{n:"Jan de Boer", d:"named 1917", p:"proven", lp:"proven", f:[["Loods (pilot), named as father of the groom in 1917.",["oa_m1917"]]], why:"Name and occupation only. Pilot like his son.", parents:[]},
+  abruin:{n:"Antje Bruin", d:"named 1917", p:"proven", lp:"proven", f:[["Named as mother of the groom in 1917.",["oa_m1917"]]], why:"Name only. Her first name was given to her granddaughter Antje (1917).", parents:[]},
+  wvl:{n:"Willem van Leeuwen", d:"named 1917, 1952", p:"proven", lp:"proven", f:[["Named as father of the bride in 1917 and in Neeltje Johanna's death record.",["oa_m1917","oa_d1952"]]], why:"Name only. His name returns in his grandson Willem 'Wim' de Boer (1919).", parents:[]},
+  jdg:{n:"Johanna de Groot", d:"named 1917, 1952", p:"proven", lp:"proven", f:[["Named as mother of the bride in 1917 and in Neeltje Johanna's death record.",["oa_m1917","oa_d1952"]]], why:"Name only. Her name returns in her granddaughter Johanna 'Jopie' de Boer (1936).", parents:[]},
+  u1:{unknown:true,n:"Father of J. de Vries",d:"unknown"}, u2:{unknown:true,n:"Mother of J. de Vries",d:"unknown"},
+  reinier:{n:"Reinier Lokhorst", d:"1879 Eext - 1965 Assen", p:"proven", lp:"proven",
+    f:[["Born 6-1-1879 in Eext (Anloo). The deed names his father 'Willem Lokhorst, 27, tolgaarder' (toll keeper) and mother Sophia Bruining.",["b1879"]],
+       ["First marriage to Grietje Elling ended in divorce (noted in the 1904 deed).",["m1904"]],
+       ["Married Aaltje Beukinga in Anloo on 12-11-1904; he was an arbeider (labourer), 25.",["m1904"]],
+       ["Arbeider, 38, at his daughter Sophia Jakoba's birth in 1917; landarbeider (farm labourer) in 1939.",["b1917","m1939"]],
+       ["Died 25-8-1965 in Assen, aged 86. His neighbours at Annerstreek, Annen, placed a notice.",["d1965","n1965"]]],
+    why:"Proven father of Sophia Jakoba: named in her birth deed and her marriage deed.",
+    parents:["jwl","sb"]},
+  aaltje:{n:"Aaltje Beukinga", d:"1875 Annen - 1970 De Wijk", p:"proven", lp:"proven",
+    f:[["Born 9-7-1875 in Annen, daughter of Roelof Beukinga, arbeider, 42, and Grietje Geerts.",["b1875"]],
+       ["First marriage to Bernard Klouwen ended in divorce. Married Reinier Lokhorst on 12-11-1904; the deed records the recognition of one child.",["m1904"]],
+       ["Died 11-4-1970 in De Wijk.",["d1970"]]],
+    why:"Proven mother of Sophia Jakoba: named in her birth deed.",
+    parents:["roelof","grietje"]},
+  jwl:{n:"Jan Willem Lokhorst", d:"c.1851 Oldebroek - 1931 Schuilingsoord", p:"proven", lp:"proven",
+    f:[["Boerenknecht (farmhand), 24, born in Oldebroek (Gelderland), when he married Sophia Bruining in Anloo on 21-8-1875.",["m1875"]],
+       ["Tolgaarder (toll keeper) in 1879 at the birth of his son Reinier in Eext (written there as 'Willem').",["b1879"]],
+       ["Arbeider in 1904.",["m1904"]],
+       ["Died 11-2-1931 at Schuilingsoord (Zuidlaren), aged 80.",["d1931"]]],
+    why:"Proven father of Reinier: same mother, Sophia Bruining, in the 1879 birth deed; named 'Jan Willem' in Reinier's 1904 marriage deed.",
+    sib:"Probable brother (not proven): Jacob Willem Lokhorst, born about 1847 in Zevenaar, married in Anloo in 1874.",
+    parents:["rl","wh"]},
+  sb:{n:"Sophia Bruining", d:"c.1854 Anloo - 1943 Schuilingsoord", p:"proven", lp:"proven",
+    f:[["Arbeidster (labourer), 21, born in Anloo, when she married Jan Willem Lokhorst on 21-8-1875.",["m1875"]],
+       ["Died 5-3-1943 at Schuilingsoord (Zuidlaren), aged 88.",["d1943"]]],
+    why:"Proven mother of Reinier: named in his birth deed. Her first name, Sophia, returns in her granddaughter Sophia Jakoba.",
+    parents:["fcb","js"]},
+  roelof:{n:"Roelof Beukinga", d:"1833 Anloo - 1916 Anloo", p:"proven", lp:"proven",
+    f:[["Born 12-1-1833 in Anloo. Arbeider, 37, when he married Grietje Geerts on 14-5-1870.",["m1870"]],
+       ["Arbeider, 42, at Aaltje's birth in 1875; winkelier (shopkeeper) in 1904.",["b1875","m1904"]],
+       ["Died 1-12-1916 in Anloo, aged 83.",["d1916"]]],
+    why:"Proven father of Aaltje: named in her birth deed and her 1904 marriage deed.",
+    parents:["rbsr","ak"]},
+  grietje:{n:"Grietje Geerts", d:"c.1845 Haren - 1926 Anloo", p:"proven", lp:"proven",
+    f:[["Dienstmaagd (maidservant), 25, born in Haren, when she married Roelof Beukinga on 14-5-1870.",["m1870"]],
+       ["Died 29-6-1926 in Anloo, aged 81.",["d1926"]]],
+    why:"Proven mother of Aaltje: named in her birth deed.",
+    parents:["ag","eb"]},
+  rl:{n:"Reinder Lokhorst", d:"named 1875", p:"proven", lp:"proven", f:[["Named as father of the groom in the 1875 marriage deed.",["m1875"]]], why:"Name only; no dates found yet.", parents:[]},
+  wh:{n:"Wijnandina Hendriks", d:"named 1875", p:"proven", lp:"proven", f:[["Named as mother of the groom in the 1875 marriage deed.",["m1875"]]], why:"Name only. Spelled 'Wijnandina Catharina Hendriksen' in the record of the probable brother Jacob Willem.", parents:[]},
+  fcb:{n:"Frederik Christiaans Bruining", d:"named 1875", p:"proven", lp:"proven", f:[["Named as father of the bride in the 1875 marriage deed.",["m1875"]]], why:"Name only; no dates found yet.", parents:[]},
+  js:{n:"Jakobje Stel", d:"named 1875", p:"proven", lp:"proven", f:[["Named as mother of the bride in the 1875 marriage deed.",["m1875"]]], why:"Name only. Note the name Jakobje, echoed in Sophia Jakoba (1917).", parents:[]},
+  rbsr:{n:"Roelof Beukinga (sr.)", d:"named 1870", p:"proven", lp:"proven", f:[["Named as father of the groom in the 1870 marriage deed.",["m1870"]]], why:"Name only; no dates found yet.", parents:[]},
+  ak:{n:"Aaltien Kremer", d:"named 1870", p:"proven", lp:"proven", f:[["Named as mother of the groom in the 1870 marriage deed.",["m1870"]]], why:"Name only. Her name Aaltien returns in granddaughter Aaltje (1875) and great-great-granddaughter Aaltje Hooites (1940).", parents:[]},
+  ag:{n:"Andries Geerts", d:"named 1870", p:"proven", lp:"proven", f:[["Named as father of the bride in the 1870 marriage deed.",["m1870"]]], why:"Name only; no dates found yet.", parents:[]},
+  eb:{n:"Elisabet Baving", d:"named 1870", p:"proven", lp:"proven", f:[["Named as mother of the bride in the 1870 marriage deed.",["m1870"]]], why:"Name only; no dates found yet.", parents:[]},
+};
+const LV = {proven:"Proven",strong:"Strong",probable:"Probable",family:"Family",unproven:"Lead"};
+const activeProofFilters = new Set(["proven","strong","probable","family"]);
+let activeSearchTerm = "";
+
+function card(id){
+  const x=P[id], el=document.createElement('div');
+  if(x.unknown){el.className='card unknown';el.innerHTML=`<div class="nm">${x.n}</div><div class="dt">${x.d}</div>`;return el;}
+  el.className='card p-'+x.p; el.dataset.id=id; el.dataset.p=x.p;
+  el.innerHTML=`<div class="nm">${x.n}</div><div class="dt">${x.d}</div>`+(x.lp?`<div class="lk">link to child: <b style="color:var(--${x.lp})">${LV[x.lp]}</b></div>`:'');
+  el.onclick=()=>show(id);
+  return el;
+}
+function node(id){
+  const w=document.createElement('div'); w.className='node'; w.appendChild(card(id));
+  const ps=(P[id].parents||[]);
+  if(ps.length){const c=document.createElement('div');c.className='parents';ps.forEach(p=>c.appendChild(node(p)));w.appendChild(c);}
+  return w;
+}
+document.getElementById('tree-root').appendChild(node('veerle'));
+
+function srcLinks(ids){return ids.map(s=>`<a class="ref" href="${SRC[s].u}" target="_blank" rel="noopener">[${s}]</a>`).join(' ');}
+function show(id){
+  const x=P[id];
+  document.querySelectorAll('.card.sel').forEach(c=>c.classList.remove('sel'));
+  document.querySelector(`.card[data-id="${id}"]`)?.classList.add('sel');
+  const used=[...new Set(x.f.flatMap(f=>f[1]))];
+  document.getElementById('panel').innerHTML=
+    `<h3>${x.n}</h3><div><span class="badge b-${x.p}">${LV[x.p]}</span> identity`+(x.lp?` &nbsp; <span class="badge b-${x.lp}">${LV[x.lp]}</span> link to child`:'')+`</div>`+
+    (x.living?`<p class="src"><i>Living person: kept to the minimum.</i></p>`:'')+
+    `<h4 style="margin:12px 0 2px">What the documents say</h4><ul>`+x.f.map(f=>`<li>${f[0]} ${srcLinks(f[1])}</li>`).join('')+`</ul>`+
+    (x.why?`<div class="why"><b>Proof note.</b> ${x.why}</div>`:'')+
+    (x.sib?`<div class="siblings">${x.sib}</div>`:'')+
+    (used.length?`<h4 style="margin:12px 0 2px">Sources and transcriptions</h4>`+used.map(s=>`<div class="src" style="margin:6px 0"><a href="${SRC[s].u}" target="_blank" rel="noopener">${SRC[s].t}</a>`+(SRC[s].q?`<blockquote>${SRC[s].q}</blockquote>`:'')+`</div>`).join(''):'');
+}
+
+function applyCardVisibility(){
+  document.querySelectorAll('.card[data-p]').forEach(c=>{
+    const id=c.dataset.id;
+    const person=P[id];
+    const text=[person.n, person.d, person.why || "", person.sib || ""].join(" ").toLowerCase();
+    const hitsSearch=!activeSearchTerm || text.includes(activeSearchTerm);
+    c.classList.toggle("proof-dim", !activeProofFilters.has(c.dataset.p));
+    c.classList.toggle("search-dim", !hitsSearch);
+  });
+}
+
+// legend with filter
+const lg=document.getElementById('legend');
+['proven','strong','probable','family'].forEach(k=>{
+  const l=document.createElement('label');
+  l.innerHTML=`<input type="checkbox" checked data-k="${k}"><span class="dot b-${k}"></span>${LV[k]}`;
+  lg.appendChild(l);
+});
+lg.addEventListener('change',()=>{
+  activeProofFilters.clear();
+  [...lg.querySelectorAll('input:checked')].forEach(i=>activeProofFilters.add(i.dataset.k));
+  applyCardVisibility();
+});
+
+const filterInput=document.getElementById("person-filter");
+const resetFilter=document.getElementById("reset-filter");
+filterInput.addEventListener("input",()=>{
+  activeSearchTerm=filterInput.value.trim().toLowerCase();
+  applyCardVisibility();
+});
+resetFilter.addEventListener("click",()=>{
+  filterInput.value="";
+  activeSearchTerm="";
+  applyCardVisibility();
+});
+
+// stories
+const STORIES=[
+ {h:"The Lokhorst line: from Oldebroek to the Hondsrug", sub:"Jan Willem Lokhorst and Sophia Bruining, 1875-1943",
+  fact:[["Jan Willem Lokhorst was born about 1851 in Oldebroek, Gelderland. By 1875 he worked as a boerenknecht (farmhand) in Drenthe and married Sophia Bruining, an arbeidster born in Anloo, on 21 August 1875.",["m1875"]],
+        ["In January 1879, when their son Reinier was born in Eext, the father was a tolgaarder (toll keeper).",["b1879"]],
+        ["By 1904 he is listed as an arbeider. He died at Schuilingsoord (Zuidlaren) in 1931, aged 80; Sophia died there in 1943, aged 88.",["m1904","d1931","d1943"]],
+        ["Why he moved from Gelderland to Drenthe is not in any record found.",[]]],
+  ctx:[["Between 1878 and 1895 Western Europe went through an agricultural crisis: cheap grain from the United States and Canada pushed prices down. Large farmers bought machines to save on wages, work for farm labourers fell, and many rural people left for the cities or emigrated.",["w_crisis"]],
+       ["Unlike most governments, the Dutch state did not raise import duties; it pushed farmers to produce more efficiently through research, education and advice.",["w_crisis"]],
+       ["Drenthe villages were typically esdorpen: a brink (village green) and shared arable fields (the es), on the edge between dry sandy ground and wet meadows.",["w_esdorp"]]]},
+ {h:"The Beukinga line: Annen", sub:"Roelof Beukinga and Grietje Geerts, 1833-1926",
+  fact:[["Roelof Beukinga was born in Anloo in 1833, son of Roelof Beukinga and Aaltien Kremer. He married at 37, in 1870, to Grietje Geerts, a 25-year-old dienstmaagd (maidservant) from Haren, Groningen.",["m1870"]],
+        ["He was an arbeider (labourer) in 1870 and 1875, and is described as a winkelier (shopkeeper) in 1904.",["m1870","b1875","m1904"]],
+        ["Their daughter Aaltje was born in Annen in 1875. Roelof died in Anloo in 1916, aged 83; Grietje in 1926, aged 81.",["b1875","d1916","d1926"]]],
+  ctx:[["Annen lies on the Hondsrug, halfway between Zuidlaren and Gieten. Until 1998 it was the main village of the municipality of Anloo. Its grassy brink is described as the largest in Europe, and a hunebed (D9) stands inside the old village centre.",["w_annen"]],
+       ["The same agricultural crisis of 1878-1895 hit the years when Roelof was a labourer and his children were young.",["w_crisis"]]]},
+ {h:"Reinier and Aaltje: two second chances", sub:"Reinier Lokhorst and Aaltje Beukinga, 1904-1970",
+  fact:[["Both had been married before: Reinier to Grietje Elling, Aaltje to Bernard Klouwen. Both marriages ended in divorce. They married each other in Anloo on 12 November 1904; the deed records the recognition of one child.",["m1904"]],
+        ["Reinier was a labourer all his recorded life: arbeider in 1904 and 1917, landarbeider in 1939.",["m1904","b1917","m1939"]],
+        ["Their daughter Sophia Jakoba was born in Annen on 27 December 1917.",["b1917"]],
+        ["Reinier died in Assen in 1965, aged 86; his neighbours at Annerstreek, Annen, placed a notice. Aaltje died in De Wijk in 1970.",["d1965","n1965","d1970"]]],
+  ctx:[["During the Second World War, on 7-8 April 1945, about 700 French SAS paratroopers were dropped over north-western Drenthe in Operation Amherst to seize bridges and harass retreating German troops, until Canadian troops reached them. A monument to the operation stands in Assen.",["w_amherst"]],
+       ["No reference page on Dutch divorce law around 1900 was available, so I give no context on it here.",[]]]},
+ {h:"Sophia Jakoba: from Annen to Coevorden", sub:"The link to your father (probable)",
+  fact:[["At 21, in 1939, Sophia Jakoba Lokhorst was a dienstbode living in Anloo. On 10 May 1939 she married Geert Hooites, a 28-year-old butcher born in Slochteren.",["m1939","bHooites"]],
+        ["Two daughters followed, both registered in Anloo: Aaltje (February 1940) and Zwaantje (October 1941). Both carry the names of their grandmothers, Aaltje Beukinga and Zwaantje Deuntje.",["n1940","n1941","m1939"]],
+        ["In February 1951 a son, Willem Jan, was registered in Coevorden to J. de Vries and S.J. Lokhorst.",["n1951"]],
+        ["Still missing: any record of how the Hooites marriage ended, and of a marriage to J. de Vries. Until those are found, the step from Sophia Jakoba to your father stays probable.",[]]],
+  ctx:[["In the first half of the twentieth century a large part of the Dutch female workforce worked as dienstbode. A live-in servant received board, lodging and a small wage. After 1950 the work largely disappeared, through household mechanisation and rising wages.",["w_dienst"]],
+       ["Coevorden is an old fortress town on the route from Groningen to Münster, by the German border, with rail lines to Zwolle, Emmen and Bad Bentheim. After the Second World War Emmen grew into the main town of the region, and several firms and institutions moved from Coevorden to Emmen.",["w_coev"]]]},
+ {h:"The de Vries line", sub:"Your grandfather J. de Vries",
+  fact:[["The only document so far is the 1951 Coevorden birth notice, which names him as 'J de Vries'.",["n1951"]],
+        ["Nothing else is known: first name, birth, parents and work are all open (question 3).",[]]],
+  ctx:[["Coevorden's history as a border fortress is on the reference page; I add no story for him until a document places him somewhere.",["w_coev"]]]},
+ {h:"The Dethmers line: farmers of the Oldambt, a post office in Blijham", sub:"Your mother's father's side, 1840s-1974",
+  fact:[["Hessel Dethmers, born about 1847 in Nieuwolda, son of farmer Sijbolt Hessels Dethmers and Diever Jans Dethmers, was a landbouwer (farmer). He married Aaltje Derksema, a farmer's daughter from Beersterhogen, in Beerta in 1875.",["ag_m1875"]],
+        ["Their children Sijbolt (1878) and Diewer Katharina (1892) were born in Nieuw Scheemda; Hessel was a farmer both times. When he died in Beerta in 1897, aged 50, he was described as an innkeeper.",["ag_b1878","ag_b1892","ag_d1897"]],
+        ["Sijbolt became a brievengaarder, running a small local post office. He married Grietje Kuilman from Windeweer in 1901, and their children Aaltje (1904) and Jan Willem (1907) were born in Blijham.",["ag_m1901","ag_b1904","ag_b1907"]],
+        ["From 1923 to at least 1941, 'S. Dethmers' was the gemeente-ontvanger (municipal tax collector) of Wedde.",["n1923","n1941"]],
+        ["Diewer Katharina became a teacher and married bank director Hessel Jacob Schuth in Beerta in 1919.",["ag_m1919"]],
+        ["Aaltje qualified as a doctor in Groningen in 1928, became doctor at the Volkssanatorium in Hellendoorn in 1929, and married Jules Gimbrere, a widower from Tilburg, in Oisterwijk in 1935.",["n1928","n1929","oa_m1935"]],
+        ["Grietje died in Wedde in 1938, Sijbolt in Amersfoort in 1953, and Jan Willem in Winschoten in 1974.",["ag_d1938","ag_d1953","ag_d1974"]],
+        ["Your mother remembers the Dethmers as herenboeren, rich farmers, and a book about Westerwolde families. The records confirm farmers in the generations before Sijbolt; how wealthy they were is not in the records I read, and the book has not been found yet.",[]]],
+  ctx:[["Blijham was a strongly agricultural village. It lies on an old horseshoe-shaped sand ridge running through Wedde and Vriescheloo to Bellingwolde, on the border between small-scale Westerwolde, with its winding streams and woods, and the large-scale farmland of the Oldambt and Reiderland.",["w_blijham"]],
+       ["Blijham was first a peat-reclamation village. After the Dollard floods it became part of the lordship of Bellingwolde and Blijham, joined to Westerwolde, with its own court and judge. In recent decades it became a commuter village for nearby Winschoten.",["w_blijham"]],
+       ["Hessel's farming years overlap with the agricultural crisis of 1878-1895, when cheap American grain pushed prices down across Western Europe. No record says how it affected him.",["w_crisis"]]]},
+ {h:"Jan Willem Dethmers in Germany", sub:"Your mother's father during and after the Second World War",
+  fact:[["The health-insurance office of Kreis Aschendorf-Hümmling, just across the border from Groningen, listed 'Dethmers, Jan', born 10.4.07, Dutch, with employer Landratsamt Aschendorf. No leaving date is filled in.",["na_asch"]],
+        ["A list of Dutch nationals in the town of Leer (East Frisia) shows him as a driver at Augustenstraße 21, registered on 4 June 1945.",["na_leer1"]],
+        ["He was married to Anna Margaretha Wissmann, a German woman (named in his death record). From your mother: their daughter Grietje was born around 1948. The date and place of this marriage are not yet known.",["ag_d1974"]],
+        ["After the war a CABR file was opened on him; the case was handled by the special prosecutor in Groningen. I have not seen its contents.",["cabr"]],
+        ["Your mother says he had to work in Germany under the Arbeitseinsatz and that the family still has papers about it.",[]]],
+  ctx:[["During the Second World War hundreds of thousands of Dutch people were made to work in Germany: the Arbeitseinsatz. At first this mainly meant the unemployed; from May 1943 all men aged 18 to 35 had to report, and later in the war men were rounded up in raids.",["na_ctx"]],
+       ["After the war the Dutch Red Cross had to trace Dutch people in Germany. It collected records from German firms, municipalities, camps, prisons and hospitals; that is where these lists come from. The collection also holds Dutch people who lived in Germany for other reasons, for example through marriage to a German.",["na_ctx"]]]},
+ {h:"The de Boer line: a family of pilots", sub:"Your mother's mother's side, Vlieland to Vlissingen",
+  fact:[["Alke de Boer was born on Vlieland in 1891, son of pilot Jan de Boer and Antje Bruin. In 1917 he was an apprentice pilot when he married Neeltje Johanna van Leeuwen of Den Helder in Velsen.",["oa_m1917","oa_vl1921"]],
+        ["Their eldest, Antje, was born in Velsen in October 1917. Willem (1919) and Alke (1922) were born in Den Helder. From 1921 to 1938 the family is in the Vlissingen population register, where Johanna was born in 1936.",["oa_vl1921"]],
+        ["By 1942 Alke was a rijksloods (state pilot). That year two daughters married in Amsterdam: Antje in June, Neeltje Johanna in November.",["oa_m1942","oa_m1942b"]],
+        ["Neeltje Johanna van Leeuwen died in Egmond aan Zee in 1952, aged 55.",["oa_d1952"]]],
+  ctx:[["IJmuiden only came into being when the North Sea Canal opened on 1 November 1876. The canal was dug from 1865 by thousands of workers from across the Netherlands, Flanders and Germany, often under hard conditions.",["w_ijmuiden"]],
+       ["I found no usable reference page on the Dutch pilot service, so I give no context on the pilot's trade here.",[]]]},
+ {h:"Antje de Boer: Amsterdam, Haarlem, Winschoten", sub:"Your mother's mother, 1917 onward",
+  fact:[["Antje married Jan Hendrik Augustus Molleman, an Amsterdam butcher, on 23 June 1942. The marriage was dissolved by divorce on 25 February 1950.",["oa_m1942"]],
+        ["From your mother: Frieda and Joke were born in the Molleman marriage, Hettie and your mother in the later marriage to Fafiani. Your mother was later legitimised by her own father, Jan Willem Dethmers. The four children spent time in a children's home in Egmond.",[]],
+        ["When Jan Willem Dethmers died in Winschoten in 1974, the record named Antje de Boer as his wife.",["ag_d1974"]]],
+  ctx:[["I have not opened reference pages for this period yet, so this branch has no context column for now.",[]]]},
+];
+
+function renderStats(){
+  const people=Object.values(P).filter(v=>!v.unknown).length;
+  const sources=Object.keys(SRC).length;
+  const stories=STORIES.length;
+  const proven=Object.values(P).filter(v=>v.p==="proven").length;
+  const strong=Object.values(P).filter(v=>v.p==="strong").length;
+  const probable=Object.values(P).filter(v=>v.p==="probable").length;
+  document.getElementById("stats").innerHTML=
+    `<div class="stat"><div class="k">People mapped</div><div class="v">${people}</div></div>`+
+    `<div class="stat"><div class="k">Sources opened</div><div class="v">${sources}</div></div>`+
+    `<div class="stat"><div class="k">Branch stories</div><div class="v">${stories}</div></div>`+
+    `<div class="stat"><div class="k">Proven identities</div><div class="v">${proven}</div></div>`+
+    `<div class="stat"><div class="k">Strong leads</div><div class="v">${strong}</div></div>`+
+    `<div class="stat"><div class="k">Probable links</div><div class="v">${probable}</div></div>`;
+}
+
+renderStats();
+const sl=document.getElementById('story-list');
+STORIES.forEach(s=>{
+  const d=document.createElement('div'); d.className='story';
+  const li=a=>a.map(([t,r])=>`<li>${t} ${srcLinks(r)}</li>`).join('');
+  d.innerHTML=`<h3>${s.h}</h3><div class="src" style="color:var(--muted)">${s.sub}</div><div class="cols"><div class="fact"><h4>Fact (documents)</h4><ul>${li(s.fact)}</ul></div><div class="context"><h4>Context (time and place)</h4><ul>${li(s.ctx)}</ul></div></div>`;
+  sl.appendChild(d);
+});
+
+// source list
+const groups={deed:"Civil records (birth, marriage, death, population register)",newspaper:"Newspapers (Delpher, KB)",context:"Context reference pages"};
+const sx=document.getElementById('source-list');
+Object.entries(groups).forEach(([k,label])=>{
+  const items=Object.entries(SRC).filter(([,v])=>v.k===k);
+  sx.insertAdjacentHTML('beforeend',`<h3>${label}</h3><ul>`+items.map(([id,v])=>`<li class="src"><b>[${id}]</b> <a href="${v.u}" target="_blank" rel="noopener">${v.t}</a>${v.q?`<blockquote>${v.q}</blockquote>`:''}</li>`).join('')+`</ul>`);
+});
+show('sjl');
+applyCardVisibility();
+</script>
+</body>
+</html>
