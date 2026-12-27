@@ -23,6 +23,73 @@
     --fact:#12261e;
     --context:#201d33;
     --glow:0 12px 28px rgba(0,0,0,.35);
+    --hero-grad-start:rgba(28,42,73,.88);
+    --hero-grad-end:rgba(15,25,46,.92);
+    --eyebrow:#c6d4ff;
+    --nav-bg:rgba(11,16,32,.78);
+    --section-bg:rgba(13,20,38,.72);
+    --chip-bg:rgba(255,255,255,.03);
+    --input-bg:#0c1427;
+    --tree-bg1:#0f172b;
+    --tree-bg2:#101a2f;
+    --tree-line:#3a4a74;
+    --card-outline:#d7e4ff;
+    --subtle-link:#b6c3e6;
+    --panel-grad-start:#131e35;
+    --panel-grad-end:#121a2e;
+    --link:#90c1ff;
+    --story-grad-start:#131e35;
+    --story-grad-end:#111a2f;
+    --fact-border:#244a3b;
+    --context-border:#3e3560;
+    --table-bg:#0e182e;
+    --table-head-bg:#1a2746;
+    --note-bg:#1e2535;
+    --note-border:#525f7f;
+    --quote-border:#455b88;
+    --quote-bg:#101a30;
+  }
+  :root[data-theme="light"]{
+    --bg:#f7f3ec;
+    --bg2:#efe7d9;
+    --ink:#2b2620;
+    --muted:#6f655a;
+    --line:#cfc4b4;
+    --card:#fffdf9;
+    --card2:#f7f0e5;
+    --proven:#2f7d4f;
+    --strong:#3f6fb0;
+    --probable:#b7791f;
+    --unproven:#9a4b4b;
+    --family:#6b5ca5;
+    --fact:#eef5ef;
+    --context:#f1eef8;
+    --glow:0 8px 18px rgba(54,40,18,.08);
+    --hero-grad-start:rgba(255,251,245,.96);
+    --hero-grad-end:rgba(248,239,225,.96);
+    --eyebrow:#5f5548;
+    --nav-bg:rgba(247,243,236,.92);
+    --section-bg:rgba(255,252,247,.9);
+    --chip-bg:rgba(255,255,255,.85);
+    --input-bg:#fffaf1;
+    --tree-bg1:#f9f6ef;
+    --tree-bg2:#f2ece0;
+    --tree-line:#c6b9a4;
+    --card-outline:#5f5548;
+    --subtle-link:#6f655a;
+    --panel-grad-start:#fffdf8;
+    --panel-grad-end:#f8f1e6;
+    --link:#2d5a8a;
+    --story-grad-start:#fffdf8;
+    --story-grad-end:#f8f1e6;
+    --fact-border:#cfe2d3;
+    --context-border:#dcd5ee;
+    --table-bg:#fffdf9;
+    --table-head-bg:#efe8dc;
+    --note-bg:#fff7e6;
+    --note-border:#f0d9a8;
+    --quote-border:#cfc4b4;
+    --quote-bg:#faf7f1;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -44,12 +111,12 @@
     padding:26px;
     border:1px solid var(--line);
     border-radius:18px;
-    background:linear-gradient(140deg, rgba(28,42,73,.88), rgba(15,25,46,.92));
+    background:linear-gradient(140deg, var(--hero-grad-start), var(--hero-grad-end));
     box-shadow:var(--glow);
   }
   .eyebrow{
     margin:0 0 8px;
-    color:#c6d4ff;
+    color:var(--eyebrow);
     letter-spacing:.08em;
     text-transform:uppercase;
     font-size:11px;
@@ -66,7 +133,7 @@
     grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
   }
   .stat{
-    background:rgba(255,255,255,.03);
+    background:var(--chip-bg);
     border:1px solid var(--line);
     border-radius:10px;
     padding:10px 12px;
@@ -87,7 +154,7 @@
     top:0;
     z-index:6;
     backdrop-filter: blur(8px);
-    background:rgba(11,16,32,.78);
+    background:var(--nav-bg);
     border-bottom:1px solid var(--line);
     padding:10px 24px;
     display:flex;
@@ -104,7 +171,17 @@
     border-radius:999px;
     border:1px solid transparent;
   }
-  nav a:hover{border-color:var(--line);background:rgba(255,255,255,.04)}
+  nav a:hover{border-color:var(--line);background:var(--chip-bg)}
+  .theme-toggle{
+    border:1px solid var(--line);
+    background:var(--chip-bg);
+    color:var(--ink);
+    border-radius:999px;
+    font-weight:600;
+    font-size:13px;
+    padding:6px 10px;
+    cursor:pointer;
+  }
   main{
     padding:16px 24px 60px;
     max-width:1240px;
@@ -114,12 +191,12 @@
     margin-top:14px;
     border:1px solid var(--line);
     border-radius:16px;
-    background:rgba(13,20,38,.72);
+    background:var(--section-bg);
     padding:18px;
     box-shadow:var(--glow);
   }
   .legend{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 6px;font-size:13px}
-  .legend label{display:flex;align-items:center;gap:6px;cursor:pointer;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+  .legend label{display:flex;align-items:center;gap:6px;cursor:pointer;background:var(--chip-bg);border:1px solid var(--line);border-radius:999px;padding:5px 10px}
   .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
   .b-proven{background:var(--proven)} .b-strong{background:var(--strong)} .b-probable{background:var(--probable)} .b-unproven{background:var(--unproven)} .b-family{background:var(--family)}
   .badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:#081124;border-radius:4px;padding:1px 6px;vertical-align:middle}
@@ -135,7 +212,7 @@
     min-width:240px;
     border-radius:10px;
     border:1px solid var(--line);
-    background:#0c1427;
+    background:var(--input-bg);
     color:var(--ink);
     padding:9px 11px;
     outline:none;
@@ -149,13 +226,13 @@
     cursor:pointer;
   }
   /* tree */
-  .treewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:linear-gradient(180deg,#0f172b,#101a2f);padding:18px;margin-top:8px}
+  .treewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:linear-gradient(180deg,var(--tree-bg1),var(--tree-bg2));padding:18px;margin-top:8px}
   .node{display:flex;align-items:center}
   .parents{display:flex;flex-direction:column;justify-content:center;position:relative;padding-left:20px}
-  .parents::before{content:"";position:absolute;left:0;top:50%;width:13px;border-top:1px solid #3a4a74}
+  .parents::before{content:"";position:absolute;left:0;top:50%;width:13px;border-top:1px solid var(--tree-line)}
   .parents>.node{position:relative}
-  .parents>.node::before{content:"";position:absolute;left:-13px;top:50%;width:13px;border-top:1px solid #3a4a74}
-  .parents>.node::after{content:"";position:absolute;left:-13px;border-left:1px solid #3a4a74}
+  .parents>.node::before{content:"";position:absolute;left:-13px;top:50%;width:13px;border-top:1px solid var(--tree-line)}
+  .parents>.node::after{content:"";position:absolute;left:-13px;border-left:1px solid var(--tree-line)}
   .parents>.node:first-child::after{top:50%;bottom:0}
   .parents>.node:last-child::after{top:0;bottom:50%}
   .parents>.node:only-child::after{display:none}
@@ -171,42 +248,42 @@
     transition:box-shadow .15s,opacity .15s,transform .15s;
   }
   .card:hover,.card.sel{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 10px 22px rgba(0,0,0,.45);transform:translateY(-1px)}
-  .card.sel{outline:2px solid #d7e4ff}
+  .card.sel{outline:2px solid var(--card-outline)}
   .card .nm{font-weight:650;font-size:13.5px;line-height:1.25}
   .card .dt{font-size:12px;color:var(--muted)}
-  .card .lk{font-size:11px;color:#b6c3e6;margin-top:2px}
+  .card .lk{font-size:11px;color:var(--subtle-link);margin-top:2px}
   .card.unknown{border-style:dashed;background:transparent;cursor:default;width:160px}
   .card.unknown .nm{font-weight:500;color:var(--muted)}
   .card.proof-dim,.card.search-dim{opacity:.22}
   .p-proven{border-left-color:var(--proven)} .p-strong{border-left-color:var(--strong)} .p-probable{border-left-color:var(--probable)} .p-unproven{border-left-color:var(--unproven)} .p-family{border-left-color:var(--family)}
   .lay{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;align-items:start}
   @media (max-width:1080px){.lay{grid-template-columns:1fr}}
-  .panel{position:sticky;top:66px;background:linear-gradient(180deg,#131e35,#121a2e);border:1px solid var(--line);border-radius:12px;padding:16px 18px;max-height:760px;overflow:auto}
+  .panel{position:sticky;top:66px;background:linear-gradient(180deg,var(--panel-grad-start),var(--panel-grad-end));border:1px solid var(--line);border-radius:12px;padding:16px 18px;max-height:760px;overflow:auto}
   .panel h3{font-family:Georgia,serif;font-size:20px;margin:0 0 6px}
   .panel ul{padding-left:18px;margin:6px 0}
   .panel li{margin:4px 0}
   .panel .why{font-size:13px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:8px 0}
   .src{font-size:12.5px}
-  a{color:#90c1ff}
+  a{color:var(--link)}
   .siblings{font-size:13px;color:var(--muted);margin-top:8px}
   /* stories */
-  .story{background:linear-gradient(180deg,#131e35,#111a2f);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+  .story{background:linear-gradient(180deg,var(--story-grad-start),var(--story-grad-end));border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
   .story h3{font-family:Georgia,serif;font-size:19px;margin:0 0 4px}
   .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
   @media (max-width:800px){.cols{grid-template-columns:1fr}}
   .fact,.context{border-radius:8px;padding:10px 14px}
-  .fact{background:var(--fact);border:1px solid #244a3b}
-  .context{background:var(--context);border:1px solid #3e3560}
+  .fact{background:var(--fact);border:1px solid var(--fact-border)}
+  .context{background:var(--context);border:1px solid var(--context-border)}
   .fact h4,.context h4{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
   .fact h4{color:var(--proven)} .context h4{color:var(--family)}
   .fact ul,.context ul{margin:0;padding-left:18px}
   .fact li,.context li{margin:5px 0}
   .ref{font-size:12px;white-space:nowrap}
-  table{border-collapse:collapse;width:100%;background:#0e182e;font-size:13.5px}
+  table{border-collapse:collapse;width:100%;background:var(--table-bg);font-size:13.5px}
   th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
-  th{background:#1a2746}
-  .note{background:#1e2535;border:1px solid #525f7f;border-radius:8px;padding:10px 14px;margin:10px 0;font-size:14px}
-  blockquote{margin:8px 0;padding:6px 12px;border-left:3px solid #455b88;background:#101a30;font-family:Georgia,serif}
+  th{background:var(--table-head-bg)}
+  .note{background:var(--note-bg);border:1px solid var(--note-border);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:14px}
+  blockquote{margin:8px 0;padding:6px 12px;border-left:3px solid var(--quote-border);background:var(--quote-bg);font-family:Georgia,serif}
   footer{color:var(--muted);font-size:12.5px;padding:20px 24px 40px;max-width:1240px;margin:0 auto}
 </style>
 </head>
@@ -220,7 +297,7 @@
   </div>
 </header>
 <nav>
-  <a href="#tree">Tree</a><a href="#stories">Branch stories</a><a href="#questions">Questions for the family</a><a href="#homonyms">Excluded look-alikes</a><a href="#sources">All sources</a><a href="#method">Rules used</a>
+  <a href="#tree">Tree</a><a href="#stories">Branch stories</a><a href="#questions">Questions for the family</a><a href="#homonyms">Excluded look-alikes</a><a href="#sources">All sources</a><a href="#method">Rules used</a><button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme">Light mode</button>
 </nav>
 <main>
 
@@ -306,6 +383,27 @@ const DA = id => "https://www.drentsarchief.nl/onderzoeken/genealogie/zoeken/dee
 const KB = id => "https://resolver.kb.nl/resolve?urn=" + id;
 const AG = id => "http://allegroningers.nl/zoeken-op-naam/deeds/" + id;
 const OA = (a,id) => "https://www.openarchieven.nl/" + a + ":" + id + "/en";
+const THEME_KEY = "family-tree-theme";
+const rootEl = document.documentElement;
+const themeButton = document.getElementById("theme-toggle");
+const systemPrefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+const readSavedTheme = () => {
+  try { return localStorage.getItem(THEME_KEY); } catch { return null; }
+};
+const saveTheme = (theme) => {
+  try { localStorage.setItem(THEME_KEY, theme); } catch {}
+};
+const applyTheme = (theme) => {
+  rootEl.setAttribute("data-theme", theme);
+  themeButton.textContent = theme === "light" ? "Dark mode" : "Light mode";
+  themeButton.setAttribute("aria-label", theme === "light" ? "Switch to dark mode" : "Switch to light mode");
+};
+applyTheme(readSavedTheme() || (systemPrefersLight ? "light" : "dark"));
+themeButton.addEventListener("click", () => {
+  const nextTheme = rootEl.getAttribute("data-theme") === "light" ? "dark" : "light";
+  applyTheme(nextTheme);
+  saveTheme(nextTheme);
+});
 const SRC = {
   n1951:{t:"Emmer Courant, 23-02-1951, Burgerlijke Stand Coevorden 15-22 Febr.", u:KB("MMGEM01:163337023:mpeg21:a00065"), k:"newspaper",
     q:"COEVORDEN, 15-22 Febr. Geboren: Willem Jan z v J de Vries en S J Lokhorst"},
