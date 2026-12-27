@@ -582,6 +582,14 @@
       stage.innerHTML = `<div class="gallery-grid" style="grid-template-columns:repeat(auto-fill,minmax(${minW}px,1fr))">` +
         ARTIFACT_IDS.map((id, idx) => {
           const s = SRC[id];
+          if (s.img) {
+            const tilt = (((idx * 37) % 9) - 4) * 0.35;
+            return `
+            <figure class="artifact-photo" data-lb-idx="${idx}" style="--tilt:${tilt}deg">
+              <div class="photo-mat"><img src="${s.thumb || s.img}" alt="Scan: ${s.t.replace(/"/g, "&quot;")}" loading="lazy" decoding="async"></div>
+              <figcaption><span class="photo-date">${s.date || ""}</span><span class="photo-title">${s.t}</span></figcaption>
+            </figure>`;
+          }
           return `
             <article class="artifact-specimen kind-${s.k}" data-lb-idx="${idx}">
               <div class="spec-kicker"><span>${s.archive || s.k}</span><span>${s.date || ""}</span></div>
@@ -604,7 +612,7 @@
                 const s = SRC[id];
                 const isArt = ARTIFACT_IDS.includes(id);
                 return `<tr>
-                  <td style="white-space:nowrap;color:var(--muted)">${s.year || "—"}</td>
+                  <td style="white-space:nowrap;color:var(--muted)">${s.year || "n.d."}</td>
                   <td>
                     <div style="font-weight:500">${s.t}</div>
                     ${s.q ? `<div style="font-family:var(--serif);color:var(--muted);margin-top:3px">${s.q}</div>` : ""}
@@ -656,6 +664,19 @@
     $("#lb-sheet-body").textContent = s.q || s.t;
     $("#lb-sheet-id").textContent = `Record key: [${id}]`;
     $("#lb-sheet-kind").textContent = s.k === "newspaper" ? "Contemporary newspaper column (Delpher)" : "Civil / Archival register record";
+    const hasImg = !!s.img;
+    const wrap = $("#lb-photo-wrap"), photo = $("#lb-photo");
+    wrap.hidden = !hasImg;
+    $("#lb-sheet").hidden = hasImg;
+    if (hasImg) {
+      if (photo.getAttribute("src") !== s.img) {
+        photo.src = s.img;
+        wrap.scrollTop = 0; wrap.scrollLeft = 0;
+      }
+      photo.alt = "Scan of " + s.t;
+      photo.style.height = `calc(${state.lbZoom * 100}% - 0px)`;
+      wrap.classList.toggle("zoomed", state.lbZoom > 1);
+    }
     $("#lb-sheet").style.transform = `scale(${state.lbZoom})`;
     $("#lb-zval").textContent = Math.round(state.lbZoom * 100) + "%";
 
@@ -711,7 +732,7 @@
             <div class="tl-year">${st.year}</div>
             <div class="tl-axis"><div class="tl-dot"></div></div>
             <div class="tl-thumb-col">
-              ${lead ? `<div class="tl-thumb" data-tl-src="${st.leadSrc}"><div class="tl-thumb-k">${lead.archive || ""} · ${lead.date || ""}</div><div class="tl-thumb-q">${lead.q || lead.t}</div></div>` : ""}
+              ${lead && lead.img ? `<div class="tl-thumb tl-thumb-photo" data-tl-src="${st.leadSrc}"><img src="${lead.thumb || lead.img}" alt="Scan: ${lead.t.replace(/"/g, "&quot;")}" loading="lazy"><div class="tl-thumb-k">${lead.date || ""}</div></div>` : lead ? `<div class="tl-thumb" data-tl-src="${st.leadSrc}"><div class="tl-thumb-k">${lead.archive || ""} · ${lead.date || ""}</div><div class="tl-thumb-q">${lead.q || lead.t}</div></div>` : ""}
             </div>
             <div class="tl-content">
               <h3>${st.h}</h3>
@@ -1227,7 +1248,27 @@
     $("#lb-next").onclick = () => { state.lbIndex = (state.lbIndex + 1) % state.lbList.length; state.lbZoom = 1; renderLightbox(); };
     $("#lb-info-btn").onclick = () => { state.lbInfoOpen = !state.lbInfoOpen; renderLightbox(); };
     $("#lb-zout").onclick = () => { state.lbZoom = Math.max(0.6, state.lbZoom - 0.2); renderLightbox(); };
-    $("#lb-zin").onclick = () => { state.lbZoom = Math.min(2.4, state.lbZoom + 0.2); renderLightbox(); };
+    $("#lb-zin").onclick = () => { state.lbZoom = Math.min(3.4, state.lbZoom + 0.3); renderLightbox(); };
+    // Drag to pan a zoomed scan
+    (() => {
+      const wrap = $("#lb-photo-wrap");
+      let drag = null;
+      wrap.addEventListener("pointerdown", e => {
+        if (state.lbZoom <= 1) return;
+        drag = { x: e.clientX, y: e.clientY, l: wrap.scrollLeft, t: wrap.scrollTop };
+        wrap.setPointerCapture(e.pointerId);
+        wrap.classList.add("dragging");
+      });
+      wrap.addEventListener("pointermove", e => {
+        if (!drag) return;
+        wrap.scrollLeft = drag.l - (e.clientX - drag.x);
+        wrap.scrollTop = drag.t - (e.clientY - drag.y);
+      });
+      const end = () => { drag = null; wrap.classList.remove("dragging"); };
+      wrap.addEventListener("pointerup", end);
+      wrap.addEventListener("pointercancel", end);
+      wrap.addEventListener("dblclick", () => { state.lbZoom = state.lbZoom > 1 ? 1 : 2; renderLightbox(); });
+    })();
 
     // Pan/zoom bindings
     bindPanZoom("#tree-canvas", state.fan, applyFanTransform, zoomFan);

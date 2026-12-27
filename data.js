@@ -27,6 +27,8 @@ window.FAMILY_DATA = (() => {
       q: "COEVORDEN, 15-22 Febr. Geboren: Willem Jan z v J de Vries en S J Lokhorst"
     },
     b1917: {
+      img: "assets/scans/b1917.jpg",
+      thumb: "assets/scans/thumbs/b1917.jpg",
       t: "Birth deed, Anloo 1917 nr 140: Sophia Jakoba Lokhorst",
       u: DA("c600b3fd-cbee-b21c-c7a6-7bb24959c506"),
       k: "deed",
@@ -37,6 +39,8 @@ window.FAMILY_DATA = (() => {
       q: "Child Sophia Jakoba Lokhorst, born 27-12-1917 Annen. Father Reinier Lokhorst, arbeider, 38. Mother Aaltje Beukinga."
     },
     bev: {
+      img: "assets/scans/bev.jpg",
+      thumb: "assets/scans/thumbs/bev.jpg",
       t: "Population register (bevolkingsregister) Anloo: Lokhorst household",
       u: DA("7079965e-96a6-4561-8723-f32d49cff929"),
       k: "deed",
@@ -46,6 +50,8 @@ window.FAMILY_DATA = (() => {
       archive: "Drents Archief"
     },
     m1939: {
+      img: "assets/scans/m1939.jpg",
+      thumb: "assets/scans/thumbs/m1939.jpg",
       t: "Marriage deed, Anloo: Geert Hooites & Sophia Jakoba Lokhorst",
       u: DA("6d9af761-e524-ac35-5a6e-c4a989a1f8a8"),
       k: "deed",
@@ -56,6 +62,8 @@ window.FAMILY_DATA = (() => {
       q: "Groom Geert Hooites, slager, 28, born Slochteren, son of Hendrik Hooites (deceased) and Zwaantje Deuntje. Bride Sophia Jakoba Lokhorst, dienstbode, 21, living in Anloo. Bride's father Reinier Lokhorst, landarbeider."
     },
     bHooites: {
+      img: "assets/scans/bHooites.jpg",
+      thumb: "assets/scans/thumbs/bHooites.jpg",
       t: "Birth deed, Slochteren: Geert Hooites",
       u: "http://allegroningers.nl/zoeken-op-naam/deeds/b26866bf-e9af-f29f-1c0c-25d594427cc2",
       k: "deed",
@@ -93,6 +101,8 @@ window.FAMILY_DATA = (() => {
       q: "BURGERLIJKE STANDEN ANLOO. Geb.: Zwaantje d/v G. Hooites en S J. Lokhorst."
     },
     b1879: {
+      img: "assets/scans/b1879.jpg",
+      thumb: "assets/scans/thumbs/b1879.jpg",
       t: "Birth deed, Anloo 1879: Reinier Lokhorst",
       u: DA("904aee55-2bac-4c63-8339-5dacb1067c8f"),
       k: "deed",
@@ -103,6 +113,8 @@ window.FAMILY_DATA = (() => {
       q: "Father Willem Lokhorst, 27, tolgaarder. Mother Sophia Bruining."
     },
     m1904: {
+      img: "assets/scans/m1904.jpg",
+      thumb: "assets/scans/thumbs/m1904.jpg",
       t: "Marriage deed, Anloo: Reinier Lokhorst & Aaltje Beukinga",
       u: DA("1a5398cb-4563-4c0f-9e1a-2352c62107ba"),
       k: "deed",
@@ -113,6 +125,8 @@ window.FAMILY_DATA = (() => {
       q: "Groom Reinier Lokhorst, arbeider, 25, born Anloo; father Jan Willem Lokhorst, arbeider; earlier wife Grietje Elling (divorced). Bride Aaltje Beukinga; father Roelof Beukinga, winkelier; mother Grietje Geerts; earlier husband Bernard Klouwen (divorced). Note: recognition of 1 child."
     },
     d1965: {
+      img: "assets/scans/d1965.jpg",
+      thumb: "assets/scans/thumbs/d1965.jpg",
       t: "Death deed, Assen: Reinier Lokhorst (aged 86)",
       u: DA("9fca97ad-96b4-115d-0160-704652692c80"),
       k: "deed",
@@ -132,6 +146,8 @@ window.FAMILY_DATA = (() => {
       q: "Placed by the neighbours, Annerstreek, Annen."
     },
     b1875: {
+      img: "assets/scans/b1875.jpg",
+      thumb: "assets/scans/thumbs/b1875.jpg",
       t: "Birth deed, Anloo 1875: Aaltje Beukinga",
       u: DA("5fcb73ea-0bd5-4a73-af8c-0958edee41d6"),
       k: "deed",
@@ -142,6 +158,8 @@ window.FAMILY_DATA = (() => {
       q: "Father Roelof Beukinga, arbeider, 42. Mother Grietje Geerts."
     },
     d1970: {
+      img: "assets/scans/d1970.jpg",
+      thumb: "assets/scans/thumbs/d1970.jpg",
       t: "Death deed, De Wijk: Aaltje Beukinga",
       u: DA("df8bf38e-4f46-fe99-f77d-048861537e4d"),
       k: "deed",
@@ -151,6 +169,8 @@ window.FAMILY_DATA = (() => {
       archive: "Drents Archief"
     },
     m1875: {
+      img: "assets/scans/m1875.jpg",
+      thumb: "assets/scans/thumbs/m1875.jpg",
       t: "Marriage deed, Anloo: Jan Willem Lokhorst & Sophia Bruining",
       u: DA("d8b0c402-3fe7-4750-95c9-650a956fe33a"),
       k: "deed",
@@ -161,6 +181,8 @@ window.FAMILY_DATA = (() => {
       q: "Groom Jan Willem Lokhorst, boerenknecht, 24, born Oldebroek; parents Reinder Lokhorst and Wijnandina Hendriks. Bride Sophia Bruining, arbeidster, 21, born Anloo; parents Frederik Christiaans Bruining and Jakobje Stel."
     },
     d1931: {
+      img: "assets/scans/d1931.jpg",
+      thumb: "assets/scans/thumbs/d1931.jpg",
       t: "Death deed, Zuidlaren: Jan Willem Lokhorst (aged 80)",
       u: DA("4359f7c0-8a44-c12d-fcae-dda4cc788b23"),
       k: "deed",
@@ -170,6 +192,8 @@ window.FAMILY_DATA = (() => {
       archive: "Drents Archief"
     },
     d1943: {
+      img: "assets/scans/d1943.jpg",
+      thumb: "assets/scans/thumbs/d1943.jpg",
       t: "Death deed, Zuidlaren: Sophia Bruining (aged 88)",
       u: DA("575bf006-b04b-5993-53b1-63781deb26fe"),
       k: "deed",
@@ -179,6 +203,8 @@ window.FAMILY_DATA = (() => {
       archive: "Drents Archief"
     },
     m1870: {
+      img: "assets/scans/m1870.jpg",
+      thumb: "assets/scans/thumbs/m1870.jpg",
       t: "Marriage deed, Anloo: Roelof Beukinga & Grietje Geerts",
       u: DA("ced80974-0dc6-4a20-b008-10004b569cdf"),
       k: "deed",
@@ -189,6 +215,8 @@ window.FAMILY_DATA = (() => {
       q: "Groom Roelof Beukinga, arbeider, 37, born Anloo; parents Roelof Beukinga and Aaltien Kremer. Bride Grietje Geerts, dienstmaagd, 25, born Haren; parents Andries Geerts and Elisabet Baving."
     },
     d1916: {
+      img: "assets/scans/d1916.jpg",
+      thumb: "assets/scans/thumbs/d1916.jpg",
       t: "Death deed, Anloo: Roelof Beukinga (aged 83)",
       u: DA("cb24e9a7-321c-4c3b-80a6-7a7ab33fac6e"),
       k: "deed",
@@ -198,6 +226,8 @@ window.FAMILY_DATA = (() => {
       archive: "Drents Archief"
     },
     d1926: {
+      img: "assets/scans/d1926.jpg",
+      thumb: "assets/scans/thumbs/d1926.jpg",
       t: "Death deed, Anloo: Grietje Geerts (aged 81)",
       u: DA("554b778f-c3e4-4335-aef4-4080ef01e528"),
       k: "deed",
@@ -216,6 +246,8 @@ window.FAMILY_DATA = (() => {
       archive: "Delpher · KB"
     },
     ag_b1907: {
+      img: "assets/scans/ag_b1907.jpg",
+      thumb: "assets/scans/thumbs/ag_b1907.jpg",
       t: "Birth deed, Wedde 1907: Jan Willem Dethmers",
       u: AG("3ca060df-82d1-c572-8e29-29cde0f2d172"),
       k: "deed",
@@ -226,6 +258,8 @@ window.FAMILY_DATA = (() => {
       q: "Child Jan Willem Dethmers, born 10-4-1907 Blijham gem. Wedde. Father Sijbolt Dethmers, 29 jaar, brievengaarder. Mother Grietje Kuilman."
     },
     ag_d1974: {
+      img: "assets/scans/ag_d1974.jpg",
+      thumb: "assets/scans/thumbs/ag_d1974.jpg",
       t: "Death record, Winschoten: Jan Willem Dethmers",
       u: AG("0ca4819c-1581-e3a9-2345-715bb0dbf98c"),
       k: "deed",
@@ -233,9 +267,11 @@ window.FAMILY_DATA = (() => {
       year: 1974,
       place: "Winschoten",
       archive: "AlleGroningers",
-      q: "Deceased Jan Willem Dethmers, born 10-4-1907 Wedde. Father Sijbolt Dethmers, mother Grietje Kuilman. Echtgenote (wife): Antje de Boer. Also named in the index: Anna Margaretha Wissmann (role not stated)."
+      q: "nr. 173. Op een juni negentienhonderd vierenzeventig, te 18 uur, 40 minuten, is in de gemeente Winschoten overleden: Dethmers, Jan Willem, geboren te Wedde op 10 april 1907, wonende te Haarlem, gehuwd geweest met: Wissmann, Anna Margaretha, echtgenoot van: de Boer, Antje, zoon van: Dethmers, Sijbolt en van: Kuilman, Grietje. Deed drawn up 4 June 1974."
     },
     ag_b1904: {
+      img: "assets/scans/ag_b1904.jpg",
+      thumb: "assets/scans/thumbs/ag_b1904.jpg",
       t: "Birth deed, Wedde 1904: Aaltje Dethmers",
       u: AG("15f7d28e-05d8-3ab9-aa50-09a7e709f7df"),
       k: "deed",
@@ -246,6 +282,8 @@ window.FAMILY_DATA = (() => {
       q: "Father Sijbolt Dethmers, 26 jaar, brievengaarder. Mother Grietje Kuilman."
     },
     oa_m1935: {
+      img: "assets/scans/oa_m1935.jpg",
+      thumb: "assets/scans/thumbs/oa_m1935.jpg",
       t: "Marriage deed, Oisterwijk: Jules Joseph Marie Gimbrère & Aaltje Dethmers",
       u: OA("bhi", "84d26a6c-9356-41ac-cb83-93d905951dcf"),
       k: "deed",
@@ -256,6 +294,8 @@ window.FAMILY_DATA = (() => {
       q: "Groom Jules Joseph Marie Gimbrere, 49, born Tilburg; parents Alexander Mathias Gimbrere and Adriana Elisabeth Govers. Remark: widower of Othilie Bahlman, earlier widower of Elisabeth Hendrina Aghina. Bride Aaltje Dethmers, 31, born Wedde; parents Sijbolt Dethmers and Grietje Kuilman."
     },
     ag_m1901: {
+      img: "assets/scans/ag_m1901.jpg",
+      thumb: "assets/scans/thumbs/ag_m1901.jpg",
       t: "Marriage deed, Hoogezand: Sijbolt Dethmers & Grietje Kuilman",
       u: AG("d421dc9e-bbab-681c-5cfe-dee6029e6b1e"),
       k: "deed",
@@ -266,6 +306,8 @@ window.FAMILY_DATA = (() => {
       q: "Groom Sijbolt Dethmers, 23, born Nieuw Scheemda, brievengaarder; parents Hessel Dethmers and Aaltje Derksema. Bride Grietje Kuilman, 25, born Windeweer gem. Hoogezand; parents Jan Willems Kuilman (also written Johannes Keuleman) and Aaltje van der Huizen."
     },
     ag_b1878: {
+      img: "assets/scans/ag_b1878.jpg",
+      thumb: "assets/scans/thumbs/ag_b1878.jpg",
       t: "Birth deed, Scheemda 1878: Sijbolt Dethmers",
       u: AG("f36025c4-ccba-850f-a53d-755b8d9950a0"),
       k: "deed",
@@ -276,6 +318,8 @@ window.FAMILY_DATA = (() => {
       q: "Father Hessel Dethmers, 31 jaar, landbouwer. Mother Aaltje Derksema."
     },
     ag_d1953: {
+      img: "assets/scans/ag_d1953.jpg",
+      thumb: "assets/scans/thumbs/ag_d1953.jpg",
       t: "Death record (registered Groningen): Sijbolt Dethmers (aged 75)",
       u: AG("eaea2564-3860-730a-0b26-61178475f438"),
       k: "deed",
@@ -286,6 +330,8 @@ window.FAMILY_DATA = (() => {
       q: "Born Scheemda. Parents Hessel Dethmers and Aaltje Derksema."
     },
     ag_d1938: {
+      img: "assets/scans/ag_d1938.jpg",
+      thumb: "assets/scans/thumbs/ag_d1938.jpg",
       t: "Death deed, Wedde: Grietje Kuilman (aged 62)",
       u: AG("4263e1ed-db98-8024-fbab-a710e166dce6"),
       k: "deed",
@@ -296,6 +342,8 @@ window.FAMILY_DATA = (() => {
       q: "Born Hoogezand. Parents Jan Willems Kuilman and Aaltje van der Huizen."
     },
     ag_b1892: {
+      img: "assets/scans/ag_b1892.jpg",
+      thumb: "assets/scans/thumbs/ag_b1892.jpg",
       t: "Birth deed, Scheemda 1892: Diewer Katharina Dethmers",
       u: AG("c5c9628d-a18a-7d4f-a994-2e2673c25f36"),
       k: "deed",
@@ -306,6 +354,8 @@ window.FAMILY_DATA = (() => {
       q: "Father Hessel Dethmers, 46 jaar, landbouwer. Mother Aaltje Derksema."
     },
     ag_m1919: {
+      img: "assets/scans/ag_m1919.jpg",
+      thumb: "assets/scans/thumbs/ag_m1919.jpg",
       t: "Marriage deed, Beerta: Hessel Jacob Schuth & Diewer Katharina Dethmers",
       u: AG("cd6954b1-5cc5-774e-c1d2-50bceafce0c7"),
       k: "deed",
@@ -316,6 +366,8 @@ window.FAMILY_DATA = (() => {
       q: "Groom Hessel Jacob Schuth, 28, born Finsterwolde, bankdirecteur; parents Gerard Egbertus Schuth (gemeenteveldwachter) and Martje Plat. Bride Diewer Katharina Dethmers, 27, born Nieuw Scheemda, onderwijzeres (teacher); parents Hessel Dethmers and Aaltje Derksema."
     },
     ag_m1875: {
+      img: "assets/scans/ag_m1875.jpg",
+      thumb: "assets/scans/thumbs/ag_m1875.jpg",
       t: "Marriage deed, Beerta: Hessel Dethmers & Aaltje Derksema",
       u: AG("fef5948a-e296-8140-2899-20503120a4c2"),
       k: "deed",
@@ -325,7 +377,53 @@ window.FAMILY_DATA = (() => {
       archive: "AlleGroningers",
       q: "Groom Hessel Dethmers, 28, born Nieuwolda, landbouwer; parents Sijbolt Hessels Dethmers (landbouwer) and Diever Jans Dethmers. Bride Aaltje Derksema, 22, born Beersterhogen gem. Beerta; parents Sieto Roberts Derksema and Harberdina Reinnink (landbouwersche)."
     },
+    ag_d1892: {
+      img: "assets/scans/ag_d1892.jpg",
+      thumb: "assets/scans/thumbs/ag_d1892.jpg",
+      t: "Death deed, Groningen 1892 nr 685: Aaltje Derksema (aged 39)",
+      u: AG("f9dffb3e-076a-1f49-d543-c2eb4e5be877"),
+      k: "deed",
+      date: "17 Jul 1892",
+      year: 1892,
+      place: "Groningen",
+      archive: "AlleGroningers",
+      q: "Deceased Aaltje Derksema, 39 jaar, born Beerta; relation Hessel Dethmers. Parents Sieto Robert Derksema (landbouwer) and Harberdina Klaassens Reinink. Also transcribed in Beerta as 'elders overleden' (Beerta 1892 nr 53)."
+    },
+    ag_b1852: {
+      img: "assets/scans/ag_b1852.jpg",
+      thumb: "assets/scans/thumbs/ag_b1852.jpg",
+      t: "Birth deed, Beerta 1852 nr 91: Aaltje Derksema",
+      u: AG("465f39ed-7dec-2ee6-f2f8-9b742a18e7e7"),
+      k: "deed",
+      date: "24 Oct 1852",
+      year: 1852,
+      place: "Beersterhoogen, Beerta",
+      archive: "AlleGroningers",
+      q: "Child Aaltje Derksema, born 24-10-1852 Beersterhoogen gem. Beerta. Father Sieto Roberts Derksema, 49 jaar, landgebruiker. Mother Harberdina Reinnink."
+    },
+    olb_beerta: {
+      t: "Gravestone register, Algemene Begraafplaats Beerta: grave of Hessel Sybolts Dethmers, Aaltje Derksema and Diewer Katharina Dethmers",
+      u: "https://www.online-begraafplaatsen.nl/zerken.asp?command=showgraf&bgp=2408&grafid=1184555&char=D",
+      k: "deed",
+      date: "Gravestone",
+      year: 1897,
+      place: "Beerta",
+      archive: "Online Begraafplaatsen · gravestone register",
+      q: "Hessel Sybolts Dethmers 27-02-1847 to 27-08-1897 (Derksema). Aaltje Derksema 24-10-1852 to 17-07-1892 (Dethmers). Diewer Katharina Dethmers 07-04-1892 to 19-06-1984 (Schuth). All three listed under the same grave."
+    },
+    olb_blijham: {
+      t: "Gravestone register, Algemene Begraafplaats Blijham (Oosteinde 31): Sijbolt Dethmers, Grietje Kuilman, Jan Willem Dethmers",
+      u: "https://www.online-begraafplaatsen.nl/zerken.asp?bgp=1805&char=D&command=showpers",
+      k: "deed",
+      date: "Gravestone",
+      year: 1974,
+      place: "Blijham",
+      archive: "Online Begraafplaatsen · gravestone register",
+      q: "Sijbolt Dethmers 05-03-1878 to 07-05-1953 (Kuilman). Grietje Kuilman 16-11-1875 to 22-04-1938 (Dethmers). Jan Willem Dethmers 10-04-1907 to 01-06-1974 (Boer)."
+    },
     ag_d1897: {
+      img: "assets/scans/ag_d1897.jpg",
+      thumb: "assets/scans/thumbs/ag_d1897.jpg",
       t: "Death deed, Beerta: Hessel Dethmers (aged 50)",
       u: AG("02a11454-d2ae-e3c9-463e-94cf5caa9bdd"),
       k: "deed",
@@ -609,7 +707,8 @@ window.FAMILY_DATA = (() => {
         ["In Leer (East Frisia) on a 1945–1946 list of Dutch nationals: driver (Kraftfahrer), Augustenstraße 21, registered there on 4 June 1945.", ["na_leer1", "na_leer2"]],
         ["First marriage to Anna Margaretha Wissmann, a German woman, named in his 1974 death record. From Margriet: they had a daughter, Grietje, born around 1948 (since deceased), and the marriage was dissolved under pressure from his father Sijbolt.", ["ag_d1974"]],
         ["After the war he was investigated under the special courts system (CABR, inv. 110957, dossier 710, handled by the Procureur-Fiscaal in Groningen). File contents have not been read.", ["cabr"]],
-        ["Died 1 June 1974 in Winschoten. The death record names his wife as Antje de Boer.", ["ag_d1974"]]
+        ["Died 1 June 1974 at 18:40 in the municipality of Winschoten, while living in Haarlem. The deed calls him husband of Antje de Boer and says he had earlier been married to Anna Margaretha Wissmann (gehuwd geweest met).", ["ag_d1974"]],
+        ["Buried in the Algemene Begraafplaats in Blijham, the village where he was born; the gravestone register gives 10-04-1907 to 01-06-1974 with the name Boer.", ["olb_blijham"]]
       ],
       events: [
         { date: "10 Apr 1907", place: "Blijham, Wedde", title: "Born in Blijham", text: "Son of local postmaster (brievengaarder) Sijbolt Dethmers and Grietje Kuilman.", srcs: ["ag_b1907"] },
@@ -663,7 +762,9 @@ window.FAMILY_DATA = (() => {
         ["Brievengaarder (local post office keeper) when he married Grietje Kuilman in Hoogezand on 14 November 1901, aged 23.", ["ag_m1901"]],
         ["Still brievengaarder in Blijham at the births of Aaltje (1904) and Jan Willem (1907).", ["ag_b1904", "ag_b1907"]],
         ["'S. Dethmers' was sworn in as gemeente-ontvanger (municipal tax collector) of Wedde in April 1923 and still held the post in January 1941.", ["n1923", "n1941"]],
-        ["Died 7 May 1953 in Amersfoort, aged 75.", ["ag_d1953"]]
+        ["Died 7 May 1953 in Amersfoort, aged 75.", ["ag_d1953"]],
+        ["Buried in Blijham (Algemene Begraafplaats), with the name Kuilman on the register.", ["olb_blijham"]],
+        ["His mother Aaltje died in July 1892, three months after the birth of his sister Diewer. Sijbolt was 14.", ["ag_d1892", "ag_b1892"]]
       ],
       events: [
         { date: "5 Mar 1878", place: "Nieuw Scheemda", title: "Born in Nieuw Scheemda", text: "Son of farmer Hessel Dethmers and Aaltje Derksema.", srcs: ["ag_b1878"] },
@@ -673,21 +774,22 @@ window.FAMILY_DATA = (() => {
         { date: "7 May 1953", place: "Amersfoort", title: "Died in Amersfoort", text: "Passed away at age 75; registered in Groningen archives.", srcs: ["ag_d1953"] }
       ],
       why: "Proven father of Jan Willem: named in his birth and death records. Newspapers print only the initial 'S.', strongly corroborated by Margriet's family memory of him as gemeente-ontvanger.",
-      sib: "Sister: Diewer Katharina Dethmers ('tante Diewer', b. 7 Apr 1892 Nieuw Scheemda), teacher, married bank director Hessel Jacob Schuth in Beerta on 20 Aug 1919 [proven]. Family confirmation (27 Dec 2026): Margriet confirmed Hessel Schuth was her husband and the author of the family's poetry booklet.",
+      sib: "Sister: Diewer Katharina Dethmers ('tante Diewer', b. 7 Apr 1892 Nieuw Scheemda), teacher, married bank director Hessel Jacob Schuth in Beerta on 20 Aug 1919 [proven]. She died 19 Jun 1984 and lies in the grave of her parents in Beerta [gravestone register]; Margriet remembers she died in Assen (place not yet in a source). Probable sister: Harberdiena Geertruida Dethmers (3 Dec 1876 – 25 Sep 1947, buried Beerta, married name Hoek); her birth index names mother Aaltje Derksema. Family confirmation (27 Dec 2026): Margriet confirmed Hessel Schuth was her husband and the author of the family's poetry booklet.",
       parents: ["hessel", "aaltjed"]
     },
     grietjek: {
       n: "Grietje Kuilman",
       short: "Grietje Kuilman",
-      years: "c.1876–1938",
-      d: "c. 1876 Windeweer – 22 Apr 1938 Wedde",
+      years: "1875–1938",
+      d: "16 Nov 1875 Windeweer – 22 Apr 1938 Wedde",
       rel: "Great-grandmother",
       branch: 2,
       p: "proven",
       lp: "proven",
       f: [
         ["Born in Windeweer (Hoogezand), 25 at her marriage in 1901, daughter of Jan Willems Kuilman and Aaltje van der Huizen.", ["ag_m1901"]],
-        ["Died 22 April 1938 in Wedde, aged 62.", ["ag_d1938"]]
+        ["Died 22 April 1938 in Wedde, aged 62.", ["ag_d1938"]],
+        ["Buried in Blijham; the gravestone register gives her birth date as 16 November 1875.", ["olb_blijham"]]
       ],
       events: [
         { date: "14 Nov 1901", place: "Hoogezand", title: "Married Sijbolt Dethmers", text: "Married brievengaarder Sijbolt Dethmers at age 25.", srcs: ["ag_m1901"] },
@@ -739,7 +841,7 @@ window.FAMILY_DATA = (() => {
         { date: "30 Sep 1952", place: "Egmond aan Zee", title: "Died in Egmond aan Zee", text: "Passed away at age 55.", srcs: ["oa_d1952"] }
       ],
       why: "Proven mother of Antje. Remembered by Margriet as 'oma van Leeuwen'.",
-      sib: "Sister (family note, 27 Dec 2026): Marie van Leeuwen, who married Jan Koningstein — parents of Margriet's cousins Maarten (deceased), Jan, Marieke, and Geert Koningstein of Haarlem.",
+      sib: "Sister (family note, 27 Dec 2026): Marie van Leeuwen, who married Jan Koningstein. They are the parents of Margriet's cousins Maarten (deceased), Jan, Marieke, and Geert Koningstein of Haarlem.",
       parents: ["wvl", "jdg"]
     },
     reinier: {
@@ -791,8 +893,8 @@ window.FAMILY_DATA = (() => {
     hessel: {
       n: "Hessel Dethmers",
       short: "Hessel",
-      years: "c.1847–1897",
-      d: "c. 1847 Nieuwolda – 27 Aug 1897 Beerta",
+      years: "1847–1897",
+      d: "27 Feb 1847 Nieuwolda – 27 Aug 1897 Beerta",
       rel: "2nd great-grandfather",
       branch: 2,
       p: "proven",
@@ -800,7 +902,9 @@ window.FAMILY_DATA = (() => {
       f: [
         ["Landbouwer (farmer), 28, born Nieuwolda, when he married Aaltje Derksema in Beerta on 30 March 1875.", ["ag_m1875"]],
         ["Landbouwer at the births of Sijbolt (1878) and Diewer Katharina (1892) in Nieuw Scheemda.", ["ag_b1878", "ag_b1892"]],
-        ["Died 27 August 1897 in Beerta, aged 50, described as logementhouder (innkeeper).", ["ag_d1897"]]
+        ["Widowed in July 1892 when Aaltje died in Groningen, leaving him with the newborn Diewer.", ["ag_d1892"]],
+        ["Died 27 August 1897 in Beerta, aged 50, described as logementhouder (innkeeper).", ["ag_d1897"]],
+        ["Gravestone in Beerta reads Hessel Sybolts Dethmers, 27-02-1847 to 27-08-1897, in the same grave as Aaltje and Diewer.", ["olb_beerta"]]
       ],
       events: [
         { date: "30 Mar 1875", place: "Beerta", title: "Married Aaltje Derksema", text: "Farmer aged 28 from Nieuwolda marrying a farmer's daughter from Beersterhogen.", srcs: ["ag_m1875"] },
@@ -812,20 +916,24 @@ window.FAMILY_DATA = (() => {
     aaltjed: {
       n: "Aaltje Derksema",
       short: "Aaltje Derksema",
-      years: "b. c.1853",
-      d: "b. c. 1853, Beersterhogen (Beerta)",
+      years: "1852–1892",
+      d: "24 Oct 1852 Beersterhogen (Beerta) – 17 Jul 1892 Groningen",
       rel: "2nd great-grandmother",
       branch: 2,
       p: "proven",
       lp: "proven",
       f: [
-        ["Born in Beersterhogen (Beerta), 22 at her marriage in 1875, daughter of Sieto Roberts Derksema and Harberdina Reinnink (landbouwersche).", ["ag_m1875"]],
-        ["Mother of Sijbolt (1878) and Diewer Katharina (1892).", ["ag_b1878", "ag_b1892"]]
+        ["Born 24 October 1852 in Beersterhoogen (Beerta), daughter of Sieto Roberts Derksema, landgebruiker, and Harberdina Reinnink.", ["ag_b1852", "ag_m1875"]],
+        ["Mother of Sijbolt (1878) and Diewer Katharina (1892).", ["ag_b1878", "ag_b1892"]],
+        ["Died 17 July 1892 in the city of Groningen, aged 39, three months after Diewer was born. The deed names Hessel Dethmers as her husband.", ["ag_d1892"]],
+        ["Buried in Beerta, in one grave with Hessel and Diewer.", ["olb_beerta"]]
       ],
       events: [
-        { date: "30 Mar 1875", place: "Beerta", title: "Married Hessel Dethmers", text: "Married at age 22 in Beerta.", srcs: ["ag_m1875"] }
+        { date: "24 Oct 1852", place: "Beersterhoogen, Beerta", title: "Born in Beersterhoogen", text: "Daughter of landgebruiker Sieto Roberts Derksema and Harberdina Reinnink.", srcs: ["ag_b1852"] },
+        { date: "30 Mar 1875", place: "Beerta", title: "Married Hessel Dethmers", text: "Married at age 22 in Beerta.", srcs: ["ag_m1875"] },
+        { date: "17 Jul 1892", place: "Groningen", title: "Died in Groningen at 39", text: "Died in the city of Groningen three months after the birth of Diewer; buried in Beerta.", srcs: ["ag_d1892", "olb_beerta"] }
       ],
-      why: "Proven mother of Sijbolt. Death record not yet looked up.",
+      why: "Proven mother of Sijbolt. Her 1892 death deed names Hessel Dethmers and her parents, matching the 1875 marriage deed.",
       parents: ["sieto", "harberdina"]
     },
     jwl: {
@@ -1381,6 +1489,8 @@ window.FAMILY_DATA = (() => {
     { name: "Sofia Jacoba Lokhorst (1887 Rijswijk, Gelderland – 1971 Rhenen)", reason: "Same name, wrong generation and region (Geldermalsen, Maurik). Too old to be the mother of a child born in 1951." },
     { name: "Trijntje Weenink-Dethmers (Haarlem, 1959 notice)", reason: "Unknown to your mother. Your mother's Dethmers line runs through Blijham and Nieuw Scheemda; no link found." },
     { name: "Piet Dethmers & Topy Glerum (Heemstede 1937); Mrs Dethmers (Haarlem 1955)", reason: "Unknown to your mother. Dropped as leads." },
+    { name: "The Blijham Dethmers family: Abel J. (1769–1849), Jakob Abels (1817–1895), Abel Jakobs (1853–1907, m. Imke Edzes), Hillechien (1881–1947)", reason: "Buried in the same Blijham cemetery as Sijbolt and Jan Willem, so an earlier ChatGPT search put them in the line. The deeds say otherwise: Sijbolt's father Hessel was born in Nieuwolda, son of Sijbolt Hessels Dethmers and Diever Jans Dethmers. No link to this Abel/Jakob branch has been found." },
+    { name: "Sybolt Reempts Dethmers (1675–1745, Meeden)", reason: "Named in an online tree as an early Dethmers of Meeden. The repeating names Sybolt and Hessel make a link plausible, but no deed connects him to Sijbolt Hessels Dethmers yet. Kept as a lead only." },
     { name: "Two men named Jan Willem: Jan Willem de Vries & Jan Willem Dethmers", reason: "Different individuals on opposite sides of the family; shared Dutch naming coincidence." },
     { name: "Other 'Jan Willem de Vries' mentions in Drenthe (1947–1958)", reason: "No Coevorden birth notice found naming uncle Jan Willem with parents J. de Vries and S.J. Lokhorst. Unrelated namesakes excluded." }
   ];
