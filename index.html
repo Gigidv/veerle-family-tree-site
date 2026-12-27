@@ -3,10 +3,215 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Family Tree</title>
-  <meta http-equiv="refresh" content="0; url=./stamboom-veerle.html">
+  <title>Family Tree · Veerle Sophie Aysinghe de Vries</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <p>Opening family tree... <a href="./stamboom-veerle.html">Click here if you are not redirected.</a></p>
+
+  <!-- Top-left floating pill -->
+  <div class="top-left chrome-pill">
+    <button class="brand-btn" id="btn-brand" type="button">Family Tree <span style="font-style:normal;opacity:.5;font-size:13px">▾</span></button>
+  </div>
+
+  <!-- Top-center floating segmented toggle (Artifacts / Timeline) -->
+  <div class="top-center chrome-pill hidden" id="top-center"></div>
+
+  <!-- Top-right floating Search + Open Questions -->
+  <div class="top-right">
+    <button class="chrome-pill search-trigger" id="btn-search" type="button">
+      <span>⌕ Search</span><kbd>⌘K</kbd>
+    </button>
+    <button class="chrome-pill circle-btn" id="btn-plus" type="button" title="Open questions &amp; family notes">+</button>
+  </div>
+
+  <!-- Bottom-left 5-tab navigation dock -->
+  <nav class="bottom-left chrome-pill" aria-label="Main views">
+    <button class="dock-tab active" data-tab="tree" type="button">Tree</button>
+    <button class="dock-tab" data-tab="artifacts" type="button">Artifacts</button>
+    <button class="dock-tab" data-tab="timeline" type="button">Timeline</button>
+    <button class="dock-tab" data-tab="places" type="button">Places</button>
+    <button class="dock-tab" data-tab="summary" type="button">Summary</button>
+  </nav>
+
+  <!-- Bottom-right contextual controls -->
+  <div class="bottom-right" id="bottom-right"></div>
+
+  <!-- Popover Menus -->
+  <div class="popover" id="pop-brand">
+    <div class="pop-title">Filter by proof level</div>
+    <label class="pop-check"><input type="checkbox" checked data-pf="proven"><span class="dot" style="background:var(--proven)"></span>Proven (primary deed)</label>
+    <label class="pop-check"><input type="checkbox" checked data-pf="strong"><span class="dot" style="background:var(--strong)"></span>Strong (newspaper)</label>
+    <label class="pop-check"><input type="checkbox" checked data-pf="probable"><span class="dot" style="background:var(--probable)"></span>Probable (needs link)</label>
+    <label class="pop-check"><input type="checkbox" checked data-pf="family"><span class="dot" style="background:var(--family)"></span>Family knowledge</label>
+    <div class="pop-sep"></div>
+    <button class="pop-item" id="mi-questions" type="button"><span>Open questions &amp; updates</span><span style="color:var(--muted)">9</span></button>
+    <button class="pop-item" id="mi-homonyms" type="button"><span>Excluded look-alikes</span><span style="color:var(--muted)">6</span></button>
+    <button class="pop-item" id="mi-rules" type="button"><span>Proof rules &amp; privacy</span></button>
+    <div class="pop-sep"></div>
+    <a class="pop-item" href="./stamboom-veerle.html" style="text-decoration:none"><span>First version (archive view)</span><span style="color:var(--muted)">↗</span></a>
+  </div>
+
+  <div class="popover" id="pop-gen">
+    <div class="pop-title">Generations shown</div>
+    <button class="pop-item" data-gen="3" type="button">3 generations</button>
+    <button class="pop-item" data-gen="4" type="button">4 generations</button>
+    <button class="pop-item" data-gen="5" type="button">5 generations</button>
+    <button class="pop-item" data-gen="6" type="button">6 generations (all)</button>
+  </div>
+
+  <div class="popover" id="pop-tmode">
+    <div class="pop-title">Tree layout</div>
+    <button class="pop-item" data-tm="fan" type="button">Fan chart</button>
+    <button class="pop-item" data-tm="pedigree" type="button">Pedigree view</button>
+  </div>
+
+  <div class="popover" id="pop-era">
+    <div class="pop-title">Filter map by era</div>
+    <button class="pop-item" data-era="all" type="button">All years (1833–1991)</button>
+    <button class="pop-item" data-era="1800s" type="button">19th century (1833–1899)</button>
+    <button class="pop-item" data-era="1900_1945" type="button">1900–1945</button>
+    <button class="pop-item" data-era="1946_plus" type="button">Post-war (1946–1991)</button>
+  </div>
+
+  <div class="popover" id="pop-dl">
+    <div class="pop-title">Export chronicle</div>
+    <button class="pop-item" id="dl-print" type="button">Print / Save as PDF</button>
+    <button class="pop-item" id="dl-json" type="button">Download structured JSON</button>
+  </div>
+
+  <!-- VIEW 1: TREE -->
+  <section class="view active" id="view-tree">
+    <svg id="tree-canvas" aria-label="Interactive ancestor fan chart">
+      <g id="fan-group"></g>
+    </svg>
+    <div id="pedigree-wrap"></div>
+    <div class="fan-tooltip" id="fan-tooltip"></div>
+  </section>
+
+  <!-- VIEW 2: ARTIFACTS -->
+  <section class="view" id="view-artifacts">
+    <div class="artifacts-stage" id="artifacts-stage"></div>
+  </section>
+
+  <!-- VIEW 3: TIMELINE -->
+  <section class="view" id="view-timeline">
+    <div class="timeline-stage" id="timeline-stage"></div>
+  </section>
+
+  <!-- VIEW 4: PLACES -->
+  <section class="view" id="view-places">
+    <svg id="places-canvas" aria-label="Interactive Netherlands and Northwest Germany map">
+      <g id="map-group"></g>
+    </svg>
+    <div class="map-credit">Netherlands &amp; Northwest Germany · Archival locations</div>
+  </section>
+
+  <!-- VIEW 5: SUMMARY -->
+  <section class="view" id="view-summary">
+    <div class="summary-ticks" id="summary-ticks"></div>
+    <article class="summary-article" id="summary-article"></article>
+  </section>
+
+  <!-- SLIDE-OVER PERSON DRAWER -->
+  <aside class="drawer" id="person-drawer" aria-label="Person profile">
+    <div class="drawer-head">
+      <span class="avatar" id="pd-avatar"></span>
+      <div class="drawer-title-wrap">
+        <h2 class="drawer-title" id="pd-name"></h2>
+        <div class="drawer-sub" id="pd-sub"></div>
+      </div>
+      <button class="drawer-close" id="pd-close" type="button" aria-label="Close">×</button>
+    </div>
+    <div class="drawer-tabs" id="pd-tabs">
+      <button class="active" data-ptab="story" type="button">Story</button>
+      <button data-ptab="family" type="button">Family</button>
+      <button data-ptab="sources" type="button">Sources</button>
+      <button data-ptab="notes" type="button">Notes</button>
+    </div>
+    <div class="drawer-body" id="pd-body"></div>
+  </aside>
+
+  <!-- SLIDE-OVER PLACE DRAWER -->
+  <aside class="drawer" id="place-drawer" aria-label="Place details">
+    <div class="drawer-head" style="align-items:flex-start">
+      <div class="drawer-title-wrap">
+        <div style="font-size:12px;color:var(--muted);margin-bottom:4px" id="pl-count"></div>
+        <h2 class="drawer-title" id="pl-title" style="font-size:28px"></h2>
+        <div class="drawer-sub" id="pl-sub"></div>
+      </div>
+      <button class="drawer-close" id="pl-close" type="button" aria-label="Close">×</button>
+    </div>
+    <div class="drawer-body">
+      <h3 style="font-family:var(--serif);font-weight:400;font-size:19px;margin:6px 0 10px">People &amp; events</h3>
+      <input class="place-filter-input" id="pl-filter" type="search" placeholder="Filter by name, year or event">
+      <div id="pl-list"></div>
+    </div>
+  </aside>
+
+  <!-- DARK ARCHIVAL LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Document inspector">
+    <div class="lb-stage">
+      <div class="lb-counter" id="lb-counter"></div>
+      <div class="lb-actions">
+        <a class="lb-btn" id="lb-ext" target="_blank" rel="noopener" title="Open original archive record">↗</a>
+        <button class="lb-btn" id="lb-info-btn" type="button" title="Toggle record details">i</button>
+        <button class="lb-btn" id="lb-close" type="button" title="Close">×</button>
+      </div>
+      <button class="lb-nav lb-prev" id="lb-prev" type="button" aria-label="Previous record">‹</button>
+      <button class="lb-nav lb-next" id="lb-next" type="button" aria-label="Next record">›</button>
+
+      <div class="lb-sheet" id="lb-sheet">
+        <div class="lb-sheet-head">
+          <span id="lb-sheet-arch"></span>
+          <span id="lb-sheet-date"></span>
+        </div>
+        <p class="lb-sheet-body" id="lb-sheet-body"></p>
+        <div class="lb-sheet-foot">
+          <span id="lb-sheet-id"></span>
+          <span id="lb-sheet-kind"></span>
+        </div>
+      </div>
+
+      <div class="lb-caption">
+        <div class="lb-caption-title" id="lb-cap-title"></div>
+        <div class="lb-caption-meta" id="lb-cap-meta"></div>
+      </div>
+
+      <div class="lb-zoom">
+        <button id="lb-zout" type="button">−</button>
+        <span id="lb-zval">100%</span>
+        <button id="lb-zin" type="button">+</button>
+      </div>
+    </div>
+    <aside class="lb-info" id="lb-info"></aside>
+  </div>
+
+  <!-- COMMAND SEARCH MODAL (⌘K) -->
+  <div class="modal-backdrop" id="search-modal">
+    <div class="modal-card">
+      <div class="modal-search-bar">
+        <span style="color:var(--muted)">⌕</span>
+        <input id="search-input" type="search" placeholder="Search people, places, deeds, or newspaper notices...">
+      </div>
+      <div class="modal-body" id="search-results"></div>
+    </div>
+  </div>
+
+  <!-- INFO MODAL (QUESTIONS / HOMONYMS / RULES) -->
+  <div class="modal-backdrop" id="info-modal">
+    <div class="modal-card">
+      <div class="modal-search-bar" style="justify-content:space-between">
+        <strong id="info-modal-title" style="font-family:var(--serif);font-size:20px;font-weight:500"></strong>
+        <button class="drawer-close" id="info-modal-close" type="button">×</button>
+      </div>
+      <div class="modal-body" id="info-modal-body" style="padding:16px"></div>
+    </div>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
 </body>
 </html>
