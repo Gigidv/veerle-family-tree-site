@@ -1,4 +1,4 @@
-// Complete first-version sourced genealogy data basis + Mama's 27 Dec 2026 confirmations.
+// Complete first-version sourced genealogy data basis + Mama's 27 Dec 2026 confirmations + Papa's 29 Dec 2026 notes.
 // Strict rule: Fact (from primary records or explicitly marked Family) is never mixed with Historical Context.
 
 const DA = id => "https://www.drentsarchief.nl/onderzoeken/genealogie/zoeken/deeds/" + id;
@@ -25,216 +25,6 @@ window.FAMILY_DATA = (() => {
       place: "Coevorden",
       archive: "Delpher · KB",
       q: "COEVORDEN, 15-22 Febr. Geboren: Willem Jan z v J de Vries en S J Lokhorst"
-    },
-    b1917: {
-      img: "assets/scans/b1917.jpg",
-      thumb: "assets/scans/thumbs/b1917.jpg",
-      t: "Birth deed, Anloo 1917 nr 140: Sophia Jakoba Lokhorst",
-      u: DA("c600b3fd-cbee-b21c-c7a6-7bb24959c506"),
-      k: "deed",
-      date: "27 Dec 1917",
-      year: 1917,
-      place: "Annen, Anloo",
-      archive: "Drents Archief",
-      q: "Child Sophia Jakoba Lokhorst, born 27-12-1917 Annen. Father Reinier Lokhorst, arbeider, 38. Mother Aaltje Beukinga."
-    },
-    bev: {
-      img: "assets/scans/bev.jpg",
-      thumb: "assets/scans/thumbs/bev.jpg",
-      t: "Population register (bevolkingsregister) Anloo: Lokhorst household",
-      u: DA("7079965e-96a6-4561-8723-f32d49cff929"),
-      k: "deed",
-      date: "c. 1917–1939",
-      year: 1917,
-      place: "Anloo",
-      archive: "Drents Archief"
-    },
-    m1939: {
-      img: "assets/scans/m1939.jpg",
-      thumb: "assets/scans/thumbs/m1939.jpg",
-      t: "Marriage deed, Anloo: Geert Hooites & Sophia Jakoba Lokhorst",
-      u: DA("6d9af761-e524-ac35-5a6e-c4a989a1f8a8"),
-      k: "deed",
-      date: "10 May 1939",
-      year: 1939,
-      place: "Anloo",
-      archive: "Drents Archief",
-      q: "Groom Geert Hooites, slager, 28, born Slochteren, son of Hendrik Hooites (deceased) and Zwaantje Deuntje. Bride Sophia Jakoba Lokhorst, dienstbode, 21, living in Anloo. Bride's father Reinier Lokhorst, landarbeider."
-    },
-    bHooites: {
-      img: "assets/scans/bHooites.jpg",
-      thumb: "assets/scans/thumbs/bHooites.jpg",
-      t: "Birth deed, Slochteren: Geert Hooites",
-      u: "http://allegroningers.nl/zoeken-op-naam/deeds/b26866bf-e9af-f29f-1c0c-25d594427cc2",
-      k: "deed",
-      date: "25 Dec 1910",
-      year: 1910,
-      place: "Slochteren",
-      archive: "AlleGroningers"
-    },
-    n1940: {
-      t: "De Noord-Ooster, 20 Feb 1940: Civil register Anloo (Aaltje Hooites)",
-      u: KB("MMVEEN01:000086022:mpeg21:a0036"),
-      k: "newspaper",
-      date: "20 Feb 1940",
-      year: 1940,
-      place: "Anloo",
-      archive: "Delpher · KB"
-    },
-    n1941: {
-      t: "De Noord-Ooster, 7 Oct 1941: Civil register (Zwaantje Hooites)",
-      u: KB("MMVEEN01:000083498:mpeg21:a0052"),
-      k: "newspaper",
-      date: "7 Oct 1941",
-      year: 1941,
-      place: "Anloo",
-      archive: "Delpher · KB"
-    },
-    n1941b: {
-      t: "Agrarisch Nieuwsblad, 8 Oct 1941: Civil register Anloo",
-      u: KB("ddd:010892710:mpeg21:a0046"),
-      k: "newspaper",
-      date: "8 Oct 1941",
-      year: 1941,
-      place: "Anloo",
-      archive: "Delpher · KB",
-      q: "BURGERLIJKE STANDEN ANLOO. Geb.: Zwaantje d/v G. Hooites en S J. Lokhorst."
-    },
-    b1879: {
-      img: "assets/scans/b1879.jpg",
-      thumb: "assets/scans/thumbs/b1879.jpg",
-      t: "Birth deed, Anloo 1879: Reinier Lokhorst",
-      u: DA("904aee55-2bac-4c63-8339-5dacb1067c8f"),
-      k: "deed",
-      date: "6 Jan 1879",
-      year: 1879,
-      place: "Eext, Anloo",
-      archive: "Drents Archief",
-      q: "Father Willem Lokhorst, 27, tolgaarder. Mother Sophia Bruining."
-    },
-    m1904: {
-      img: "assets/scans/m1904.jpg",
-      thumb: "assets/scans/thumbs/m1904.jpg",
-      t: "Marriage deed, Anloo: Reinier Lokhorst & Aaltje Beukinga",
-      u: DA("1a5398cb-4563-4c0f-9e1a-2352c62107ba"),
-      k: "deed",
-      date: "12 Nov 1904",
-      year: 1904,
-      place: "Anloo",
-      archive: "Drents Archief",
-      q: "Groom Reinier Lokhorst, arbeider, 25, born Anloo; father Jan Willem Lokhorst, arbeider; earlier wife Grietje Elling (divorced). Bride Aaltje Beukinga; father Roelof Beukinga, winkelier; mother Grietje Geerts; earlier husband Bernard Klouwen (divorced). Note: recognition of 1 child."
-    },
-    d1965: {
-      img: "assets/scans/d1965.jpg",
-      thumb: "assets/scans/thumbs/d1965.jpg",
-      t: "Death deed, Assen: Reinier Lokhorst (aged 86)",
-      u: DA("9fca97ad-96b4-115d-0160-704652692c80"),
-      k: "deed",
-      date: "25 Aug 1965",
-      year: 1965,
-      place: "Assen",
-      archive: "Drents Archief"
-    },
-    n1965: {
-      t: "Nieuwsblad van het Noorden, 27 Aug 1965: Neighbours' death notice for R. Lokhorst",
-      u: KB("ddd:010870011:mpeg21:a0231"),
-      k: "newspaper",
-      date: "27 Aug 1965",
-      year: 1965,
-      place: "Annen",
-      archive: "Delpher · KB",
-      q: "Placed by the neighbours, Annerstreek, Annen."
-    },
-    b1875: {
-      img: "assets/scans/b1875.jpg",
-      thumb: "assets/scans/thumbs/b1875.jpg",
-      t: "Birth deed, Anloo 1875: Aaltje Beukinga",
-      u: DA("5fcb73ea-0bd5-4a73-af8c-0958edee41d6"),
-      k: "deed",
-      date: "9 Jul 1875",
-      year: 1875,
-      place: "Annen, Anloo",
-      archive: "Drents Archief",
-      q: "Father Roelof Beukinga, arbeider, 42. Mother Grietje Geerts."
-    },
-    d1970: {
-      img: "assets/scans/d1970.jpg",
-      thumb: "assets/scans/thumbs/d1970.jpg",
-      t: "Death deed, De Wijk: Aaltje Beukinga",
-      u: DA("df8bf38e-4f46-fe99-f77d-048861537e4d"),
-      k: "deed",
-      date: "11 Apr 1970",
-      year: 1970,
-      place: "De Wijk",
-      archive: "Drents Archief"
-    },
-    m1875: {
-      img: "assets/scans/m1875.jpg",
-      thumb: "assets/scans/thumbs/m1875.jpg",
-      t: "Marriage deed, Anloo: Jan Willem Lokhorst & Sophia Bruining",
-      u: DA("d8b0c402-3fe7-4750-95c9-650a956fe33a"),
-      k: "deed",
-      date: "21 Aug 1875",
-      year: 1875,
-      place: "Anloo",
-      archive: "Drents Archief",
-      q: "Groom Jan Willem Lokhorst, boerenknecht, 24, born Oldebroek; parents Reinder Lokhorst and Wijnandina Hendriks. Bride Sophia Bruining, arbeidster, 21, born Anloo; parents Frederik Christiaans Bruining and Jakobje Stel."
-    },
-    d1931: {
-      img: "assets/scans/d1931.jpg",
-      thumb: "assets/scans/thumbs/d1931.jpg",
-      t: "Death deed, Zuidlaren: Jan Willem Lokhorst (aged 80)",
-      u: DA("4359f7c0-8a44-c12d-fcae-dda4cc788b23"),
-      k: "deed",
-      date: "11 Feb 1931",
-      year: 1931,
-      place: "Schuilingsoord, Zuidlaren",
-      archive: "Drents Archief"
-    },
-    d1943: {
-      img: "assets/scans/d1943.jpg",
-      thumb: "assets/scans/thumbs/d1943.jpg",
-      t: "Death deed, Zuidlaren: Sophia Bruining (aged 88)",
-      u: DA("575bf006-b04b-5993-53b1-63781deb26fe"),
-      k: "deed",
-      date: "5 Mar 1943",
-      year: 1943,
-      place: "Schuilingsoord, Zuidlaren",
-      archive: "Drents Archief"
-    },
-    m1870: {
-      img: "assets/scans/m1870.jpg",
-      thumb: "assets/scans/thumbs/m1870.jpg",
-      t: "Marriage deed, Anloo: Roelof Beukinga & Grietje Geerts",
-      u: DA("ced80974-0dc6-4a20-b008-10004b569cdf"),
-      k: "deed",
-      date: "14 May 1870",
-      year: 1870,
-      place: "Anloo",
-      archive: "Drents Archief",
-      q: "Groom Roelof Beukinga, arbeider, 37, born Anloo; parents Roelof Beukinga and Aaltien Kremer. Bride Grietje Geerts, dienstmaagd, 25, born Haren; parents Andries Geerts and Elisabet Baving."
-    },
-    d1916: {
-      img: "assets/scans/d1916.jpg",
-      thumb: "assets/scans/thumbs/d1916.jpg",
-      t: "Death deed, Anloo: Roelof Beukinga (aged 83)",
-      u: DA("cb24e9a7-321c-4c3b-80a6-7a7ab33fac6e"),
-      k: "deed",
-      date: "1 Dec 1916",
-      year: 1916,
-      place: "Anloo",
-      archive: "Drents Archief"
-    },
-    d1926: {
-      img: "assets/scans/d1926.jpg",
-      thumb: "assets/scans/thumbs/d1926.jpg",
-      t: "Death deed, Anloo: Grietje Geerts (aged 81)",
-      u: DA("554b778f-c3e4-4335-aef4-4080ef01e528"),
-      k: "deed",
-      date: "29 Jun 1926",
-      year: 1926,
-      place: "Anloo",
-      archive: "Drents Archief"
     },
     n1959: {
       t: "Nieuwsblad van het Noorden, Apr 1959: Death notice Hendrik Jan Dethmers (excluded lead)",
@@ -577,17 +367,68 @@ window.FAMILY_DATA = (() => {
       k: "context",
       archive: "Nationaal Archief"
     },
+    b1918: {
+      img: "assets/scans/b1918.jpg",
+      thumb: "assets/scans/thumbs/b1918.jpg",
+      t: "Birth deed, Smilde 1918 nr 23: Jacob de Vries",
+      u: DA("fa177cc6-a86e-f862-ca68-a29eb9732aa0"),
+      k: "deed",
+      date: "19 Feb 1918",
+      year: 1918,
+      place: "Kloosterveen, Smilde",
+      archive: "Drents Archief",
+      q: "Nr. 23. On 19 February 1918 Willem de Vries, 39, landbouwer, living in Smilde, declared that his wife Wijbigje Meinders, without occupation, gave birth that day at 5 in the morning in Kloosterveen, in this municipality, to a boy named Jacob."
+    },
+    m1915: {
+      img: "assets/scans/m1915.jpg",
+      thumb: "assets/scans/thumbs/m1915.jpg",
+      t: "Marriage deed, Smilde 1915 nr 37: Willem de Vries & Wijbigje Meinders",
+      u: DA("9ef8b3d6-9c0e-45b9-84c3-a73f10692a04"),
+      k: "deed",
+      date: "10 Dec 1915",
+      year: 1915,
+      place: "Smilde",
+      archive: "Drents Archief",
+      q: "Groom Willem de Vries, landbouwer, 37, born Smilde; parents Klaas de Vries (deceased) and Eva Katrina Bakker. Bride Wijbigje Meinders, 20, born Smilde; parents Jacob Meinders and Margje Popken, both deceased; guardian of the bride Johannes Ossel."
+    },
+    d1930: {
+      img: "assets/scans/d1930.jpg",
+      thumb: "assets/scans/thumbs/d1930.jpg",
+      t: "Death deed, Smilde 1930 nr 53: Willem de Vries",
+      u: DA("ffa9060d-3628-4268-be36-ec59cfcac754"),
+      k: "deed",
+      date: "3 Nov 1930",
+      year: 1930,
+      place: "Smilde",
+      archive: "Drents Archief",
+      q: "Deceased Willem de Vries, 52, arbeider, born Smilde, husband of Wijbigje Meinders; son of Klaas de Vries and Eva Katrina Bakker."
+    },
+    bev_smilde: {
+      t: "Population registers Smilde: Jacob de Vries (b. 19-02-1918)",
+      u: DA("47f85bc0-a4f7-4423-b4a8-52338c22c105"),
+      k: "deed",
+      date: "1918–1939",
+      year: 1918,
+      place: "Smilde",
+      archive: "Drents Archief",
+      q: "Jacob de Vries, born 19-02-1918, entered in the Smilde population registers, volume 7-I (1900–1921) and volume 8 (1920–1939)."
+    },
+    s1916: { t: "Birth deed, Smilde 1916 nr 75: Eva Katrina de Vries", u: DA("f0dc7547-4c17-17a9-e561-7b9737d8bd61"), k: "deed", date: "12 May 1916", year: 1916, place: "Bovensmilde", archive: "Drents Archief", q: "Child Eva Katrina de Vries, born 12-05-1916 Bovensmilde. Father Willem de Vries, landbouwer, 37. Mother Wijbigje Meinders." },
+    s1919: { t: "Birth deed, Smilde 1919 nr 93: Margje de Vries", u: DA("23765870-70e2-991b-f0b8-3328704cc768"), k: "deed", date: "10 May 1919", year: 1919, place: "Smilde", archive: "Drents Archief", q: "Child Margje de Vries, born 10-05-1919 Smilde. Father Willem de Vries, landbouwer, 40. Mother Wijbigje Meinders." },
+    s1920: { t: "Birth deed, Smilde 1920 nr 215: Klaas de Vries", u: DA("3ffbdc17-ad90-2551-e38c-5242c2e4f7c0"), k: "deed", date: "2 Dec 1920", year: 1920, place: "Smilde", archive: "Drents Archief", q: "Child Klaas de Vries, born 02-12-1920 Smilde. Father Willem de Vries, landbouwer, 42. Mother Wijbigje Meinders." },
+    s1922: { t: "Birth deed, Smilde 1922 nr 135: Gerrit de Vries", u: DA("fb51f67c-497e-b6d7-e41c-06442606375b"), k: "deed", date: "9 Jul 1922", year: 1922, place: "Smilde", archive: "Drents Archief", q: "Child Gerrit de Vries, born 09-07-1922 Smilde. Father Willem de Vries, landbouwer, 43. Mother Wijbigje Meinders." },
+    s1924: { t: "Birth deed, Smilde 1924 nr 70: Pieter de Vries", u: DA("7bdf241f-8895-faad-ffca-4596809722d2"), k: "deed", date: "15 Apr 1924", year: 1924, place: "Bovensmilde", archive: "Drents Archief", q: "Child Pieter de Vries, born 15-04-1924 Bovensmilde. Father Willem de Vries, arbeider, 45. Mother Wijbigje Meinders." },
+    m1942s: { t: "Marriage deed, Smilde 1942 nr 35: Jan van der Wijk & Eva Katrina de Vries", u: DA("059b67d7-10ef-a978-dc15-2ae3f7b509f8"), k: "deed", date: "18 Jun 1942", year: 1942, place: "Smilde", archive: "Drents Archief", q: "Groom Jan van der Wijk, timmerman, 23, born Opsterland. Bride Eva Katrina de Vries, 26, born Smilde; father Willem de Vries (deceased); mother Wijbigje Meinders, brugafdraaister." },
+    m1944r: { t: "Marriage deed, Rolde 1944 nr 5: Klaas de Vries & Ogiena Haandrikman", u: DA("8548bb7d-979e-9864-42f1-7721cf1f5d23"), k: "deed", date: "18 Mar 1944", year: 1944, place: "Rolde", archive: "Drents Archief", q: "Groom Klaas de Vries, landarbeider, 23, born Smilde; father Willem de Vries (deceased); mother Wijbigje Meinders. Bride Ogiena Haandrikman, 24, born Rolde." },
+    m1950s: { t: "Marriage deed, Smilde 1950 nr 3: Albert van Dalen & Angenis de Vries", u: DA("0707cc8c-dcf7-7e0f-cece-db84feb78091"), k: "deed", date: "19 Jan 1950", year: 1950, place: "Smilde", archive: "Drents Archief", q: "Groom Albert van Dalen, landarbeider, 23, born Beilen. Bride Angenis de Vries, dienstbode, 19, born Smilde; father Willem de Vries (deceased); mother Wijbigje Meinders." },
+    w_smilde: { t: "Wikipedia (nl): Smilde", u: "https://nl.wikipedia.org/wiki/Smilde", k: "context", archive: "Reference" },
     w_blijham: { t: "Wikipedia (nl): Blijham", u: "https://nl.wikipedia.org/wiki/Blijham", k: "context", archive: "Reference" },
     w_ijmuiden: { t: "Wikipedia (nl): IJmuiden", u: "https://nl.wikipedia.org/wiki/IJmuiden", k: "context", archive: "Reference" },
-    w_annen: { t: "Wikipedia (nl): Annen", u: "https://nl.wikipedia.org/wiki/Annen", k: "context", archive: "Reference" },
-    w_esdorp: { t: "Wikipedia (nl): Esdorp", u: "https://nl.wikipedia.org/wiki/Esdorp", k: "context", archive: "Reference" },
     w_crisis: { t: "Wikipedia (nl): Landbouwcrisis (1878–1895)", u: "https://nl.wikipedia.org/wiki/Landbouwcrisis_(1878-1895)", k: "context", archive: "Reference" },
-    w_dienst: { t: "Wikipedia (nl): Dienstbode", u: "https://nl.wikipedia.org/wiki/Dienstbode", k: "context", archive: "Reference" },
-    w_amherst: { t: "Wikipedia (en): Operation Amherst", u: "https://en.wikipedia.org/wiki/Operation_Amherst", k: "context", archive: "Reference" },
     w_coev: { t: "Wikipedia (nl): Coevorden (stad)", u: "https://nl.wikipedia.org/wiki/Coevorden_(stad)", k: "context", archive: "Reference" }
   };
 
-  // Branches: 0 = de Vries (sand), 1 = Lokhorst/Beukinga (sage), 2 = Dethmers/Kuilman (slate), 3 = de Boer/van Leeuwen (rose)
+  // Branches: 0 = de Vries/Meinders (sand), 1 = Lokhorst (sage), 2 = Dethmers/Kuilman (slate), 3 = de Boer/van Leeuwen (rose)
   const P = {
     veerle: {
       n: "Veerle Sophie Aysinghe de Vries",
@@ -618,13 +459,13 @@ window.FAMILY_DATA = (() => {
       living: true,
       f: [
         ["Birth registered in Coevorden in the week 15–22 February 1951, son of J. de Vries and S.J. Lokhorst. Your date of 14 February falls in that week.", ["n1951"]],
-        ["Your father. Born in 1951, which matches your sense that he is older than 72.", []]
+        ["Your father. He confirms his parents as J. de Vries, born 19 February 1918 in Smilde, and S.J.A. Lokhorst, born 21 July 1923 in Amsterdam.", []]
       ],
       events: [
         { date: "14 Feb 1951", place: "Coevorden", title: "Born in Coevorden", text: "Listed in the Emmer Courant civil-register column for 15–22 February 1951 as 'Willem Jan z v J de Vries en S J Lokhorst'.", srcs: ["n1951"] }
       ],
       why: "Strong: the civil-register column of the Emmer Courant names a boy Willem Jan born in Coevorden that week to J. de Vries and S.J. Lokhorst. The birth deed itself stays closed until 2052.",
-      sib: "Brother (told by you): Jan Willem de Vries, born in Coevorden, a little younger (no newspaper notice found yet). Half-sisters, if the Sophia Jakoba Lokhorst match holds: Aaltje Hooites (b. 1940) and Zwaantje Hooites (b. 1941).",
+      sib: "Brother (told by you): Jan Willem de Vries, born in Coevorden, a little younger (no newspaper notice found yet).",
       parents: ["jdevries", "sjl"]
     },
     margriet: {
@@ -649,47 +490,50 @@ window.FAMILY_DATA = (() => {
       parents: ["jwd", "antje"]
     },
     jdevries: {
-      n: "J. de Vries",
-      short: "J. de Vries",
-      years: "fl. 1951",
-      d: "Coevorden area, 1951",
+      n: "Jacob de Vries",
+      short: "Jacob",
+      years: "b. 1918",
+      d: "b. 19 Feb 1918, Kloosterveen (Smilde)",
       rel: "Paternal grandfather",
       branch: 0,
-      p: "strong",
-      lp: "strong",
+      p: "proven",
+      lp: "family",
       f: [
-        ["Named as father of Willem Jan, Coevorden, February 1951. Only the initial J. is printed.", ["n1951"]],
-        ["No pre-1951 de Vries × Lokhorst marriage is indexed in Coevorden or Anloo.", []]
+        ["Born 19 February 1918 at 5 in the morning in Kloosterveen, in the municipality of Smilde, son of landbouwer (farmer) Willem de Vries, 39, and Wijbigje Meinders.", ["b1918"]],
+        ["Your father gives exactly this date and place for his father, 'J de Vries'.", []],
+        ["Listed in the Smilde population registers for 1900–1921 and 1920–1939.", ["bev_smilde"]],
+        ["His father died in Smilde in November 1930, when Jacob was 12.", ["d1930"]],
+        ["Named as 'J de Vries', father of Willem Jan, in the Coevorden birth column of February 1951.", ["n1951"]]
       ],
       events: [
-        { date: "Feb 1951", place: "Coevorden", title: "Named as father in Coevorden birth notice", text: "Listed only by initial 'J de Vries' alongside S.J. Lokhorst at the birth of Willem Jan.", srcs: ["n1951"] }
+        { date: "19 Feb 1918", place: "Kloosterveen, Smilde", title: "Born in Kloosterveen", text: "Second child of farmer Willem de Vries and Wijbigje Meinders. His father registered the birth the same day.", srcs: ["b1918"] },
+        { date: "3 Nov 1930", place: "Smilde", title: "Father Willem dies", text: "Willem de Vries died aged 52, leaving Wijbigje with seven children.", srcs: ["d1930"] },
+        { date: "Feb 1951", place: "Coevorden", title: "Son Willem Jan born", text: "Listed as 'J de Vries' with S.J. Lokhorst at the birth of Willem Jan.", srcs: ["n1951"] }
       ],
-      why: "Strong as the father named in the 1951 newspaper notice. First name, birth date, and parents are unknown, so no further generation is added without family input.",
-      parents: ["u1", "u2"]
+      why: "His birth is proven by the Smilde deed, which matches the date and place your father gave. The link to Willem Jan rests on your father's word and the 1951 notice. His marriage to S.J.A. Lokhorst has not been found in the online indexes yet.",
+      sib: "Siblings (Smilde deeds): Eva Katrina (b. 1916, married carpenter Jan van der Wijk in 1942), Margje (b. 1919), Klaas (b. 1920, married Ogiena Haandrikman in Rolde in 1944), Gerrit (b. 1922), Pieter (b. 1924) and Angenis (b. about 1930, married Albert van Dalen in 1950).",
+      parents: ["wdv", "wmeinders"]
     },
     sjl: {
-      n: "Sophia Jakoba Lokhorst",
-      short: "Sophia Jakoba",
-      years: "b. 1917",
-      d: "b. 27 Dec 1917, Annen",
+      n: "S.J.A. Lokhorst",
+      short: "S.J.A. Lokhorst",
+      years: "b. 1923",
+      d: "b. 21 Jul 1923, Amsterdam",
       rel: "Paternal grandmother",
       branch: 1,
-      p: "proven",
-      lp: "probable",
+      p: "family",
+      lp: "family",
       f: [
-        ["Born 27 December 1917 in Annen (municipality Anloo), daughter of Reinier Lokhorst and Aaltje Beukinga.", ["b1917", "bev"]],
-        ["Dienstbode (domestic servant), 21, living in Anloo, when she married butcher Geert Hooites on 10 May 1939.", ["m1939", "bHooites"]],
-        ["Mother of Aaltje Hooites (born Feb 1940, Anloo) and Zwaantje Hooites (born Oct 1941, Anloo).", ["n1940", "n1941", "n1941b"]],
-        ["'S J Lokhorst' is named as mother of Willem Jan de Vries, Coevorden 1951.", ["n1951"]]
+        ["Born 21 July 1923 in Amsterdam (told by your father, who writes her name as S.J.A. Lokhorst).", []],
+        ["'S J Lokhorst' is named as mother of Willem Jan de Vries, Coevorden 1951.", ["n1951"]],
+        ["Her full first names and her parents are not known yet. No 1923 Amsterdam birth for a Lokhorst girl appears in the online indexes searched (Open Archieven, including the Amsterdam City Archives).", []]
       ],
       events: [
-        { date: "27 Dec 1917", place: "Annen, Anloo", title: "Born in Annen", text: "Born in Annen to labourer Reinier Lokhorst (38) and Aaltje Beukinga.", srcs: ["b1917", "bev"] },
-        { date: "10 May 1939", place: "Anloo", title: "Married Geert Hooites", text: "Working as a dienstbode (domestic servant) at 21, she married 28-year-old butcher Geert Hooites of Slochteren.", srcs: ["m1939", "bHooites"] },
-        { date: "1940–1941", place: "Anloo", title: "Two daughters born in Anloo", text: "Civil notices record Aaltje (Feb 1940) and Zwaantje (Oct 1941), named after their grandmothers.", srcs: ["n1940", "n1941", "n1941b"] },
-        { date: "Feb 1951", place: "Coevorden", title: "Probable link to Willem Jan de Vries", text: "The Emmer Courant names 'S J Lokhorst' as mother of Willem Jan in Coevorden. Still missing: how the Hooites marriage ended and a marriage record to J. de Vries.", srcs: ["n1951"] }
+        { date: "21 Jul 1923", place: "Amsterdam", title: "Born in Amsterdam", text: "Date and place from your father.", srcs: [] },
+        { date: "Feb 1951", place: "Coevorden", title: "Son Willem Jan born", text: "Named as 'S J Lokhorst', mother of Willem Jan, in the Emmer Courant.", srcs: ["n1951"] }
       ],
-      why: "Her own life up to 1941 is proven. The link to Willem Jan is PROBABLE: the 1951 notice gives only the initials S.J., and she is the only S.J. Lokhorst of the right age found in Drenthe. Family confirmation settles this completely.",
-      parents: ["reinier", "aaltje"]
+      why: "Family: the date and place come from your father, and the 1951 newspaper notice agrees on her name. Her Amsterdam birth deed would name her parents and open the next generation.",
+      parents: ["u3", "u4"]
     },
     jwd: {
       n: "Jan Willem Dethmers",
@@ -844,52 +688,6 @@ window.FAMILY_DATA = (() => {
       sib: "Sister (family note, 27 Dec 2026): Marie van Leeuwen, who married Jan Koningstein. They are the parents of Margriet's cousins Maarten (deceased), Jan, Marieke, and Geert Koningstein of Haarlem.",
       parents: ["wvl", "jdg"]
     },
-    reinier: {
-      n: "Reinier Lokhorst",
-      short: "Reinier",
-      years: "1879–1965",
-      d: "6 Jan 1879 Eext – 25 Aug 1965 Assen",
-      rel: "Great-grandfather",
-      branch: 1,
-      p: "proven",
-      lp: "proven",
-      f: [
-        ["Born 6 January 1879 in Eext (Anloo). Birth deed names father 'Willem Lokhorst, 27, tolgaarder' (toll keeper) and mother Sophia Bruining.", ["b1879"]],
-        ["First marriage to Grietje Elling ended in divorce (noted in the 1904 deed).", ["m1904"]],
-        ["Married Aaltje Beukinga in Anloo on 12 November 1904; labourer (arbeider), 25.", ["m1904"]],
-        ["Arbeider (38) at Sophia Jakoba's birth in 1917; landarbeider (farm labourer) in 1939.", ["b1917", "m1939"]],
-        ["Died 25 August 1965 in Assen, aged 86. Neighbours at Annerstreek, Annen placed a death notice.", ["d1965", "n1965"]]
-      ],
-      events: [
-        { date: "6 Jan 1879", place: "Eext, Anloo", title: "Born in Eext", text: "Son of toll keeper (Jan) Willem Lokhorst and Sophia Bruining.", srcs: ["b1879"] },
-        { date: "12 Nov 1904", place: "Anloo", title: "Married Aaltje Beukinga", text: "Second marriage for both after earlier divorces; deed records recognition of one child.", srcs: ["m1904"] },
-        { date: "25 Aug 1965", place: "Assen", title: "Died at age 86", text: "Neighbours at Annerstreek, Annen placed a notice in Nieuwsblad van het Noorden.", srcs: ["d1965", "n1965"] }
-      ],
-      why: "Proven father of Sophia Jakoba: named in her birth deed and 1939 marriage deed.",
-      parents: ["jwl", "sb"]
-    },
-    aaltje: {
-      n: "Aaltje Beukinga",
-      short: "Aaltje Beukinga",
-      years: "1875–1970",
-      d: "9 Jul 1875 Annen – 11 Apr 1970 De Wijk",
-      rel: "Great-grandmother",
-      branch: 1,
-      p: "proven",
-      lp: "proven",
-      f: [
-        ["Born 9 July 1875 in Annen, daughter of Roelof Beukinga (arbeider, 42) and Grietje Geerts.", ["b1875"]],
-        ["First marriage to Bernard Klouwen ended in divorce. Married Reinier Lokhorst on 12 November 1904; deed records recognition of one child.", ["m1904"]],
-        ["Died 11 April 1970 in De Wijk.", ["d1970"]]
-      ],
-      events: [
-        { date: "9 Jul 1875", place: "Annen, Anloo", title: "Born in Annen", text: "Daughter of Roelof Beukinga and Grietje Geerts.", srcs: ["b1875"] },
-        { date: "12 Nov 1904", place: "Anloo", title: "Married Reinier Lokhorst", text: "Married after earlier divorce from Bernard Klouwen.", srcs: ["m1904"] },
-        { date: "11 Apr 1970", place: "De Wijk", title: "Died in De Wijk", text: "Passed away at age 94.", srcs: ["d1970"] }
-      ],
-      why: "Proven mother of Sophia Jakoba: named in her 1917 birth deed.",
-      parents: ["roelof", "grietje"]
-    },
     hessel: {
       n: "Hessel Dethmers",
       short: "Hessel",
@@ -935,92 +733,6 @@ window.FAMILY_DATA = (() => {
       ],
       why: "Proven mother of Sijbolt. Her 1892 death deed names Hessel Dethmers and her parents, matching the 1875 marriage deed.",
       parents: ["sieto", "harberdina"]
-    },
-    jwl: {
-      n: "Jan Willem Lokhorst",
-      short: "Jan Willem",
-      years: "c.1851–1931",
-      d: "c. 1851 Oldebroek – 11 Feb 1931 Schuilingsoord",
-      rel: "2nd great-grandfather",
-      branch: 1,
-      p: "proven",
-      lp: "proven",
-      f: [
-        ["Boerenknecht (farmhand), 24, born in Oldebroek (Gelderland), when he married Sophia Bruining in Anloo on 21 August 1875.", ["m1875"]],
-        ["Tolgaarder (toll keeper) in 1879 at the birth of his son Reinier in Eext (written there as 'Willem').", ["b1879"]],
-        ["Arbeider in 1904.", ["m1904"]],
-        ["Died 11 February 1931 at Schuilingsoord (Zuidlaren), aged 80.", ["d1931"]]
-      ],
-      events: [
-        { date: "21 Aug 1875", place: "Anloo", title: "Married Sophia Bruining", text: "Farmhand from Oldebroek, Gelderland marrying local labourer Sophia Bruining.", srcs: ["m1875"] },
-        { date: "6 Jan 1879", place: "Eext, Anloo", title: "Toll keeper in Eext", text: "Recorded as tolgaarder (under the short name Willem) when son Reinier was born.", srcs: ["b1879"] },
-        { date: "11 Feb 1931", place: "Schuilingsoord, Zuidlaren", title: "Died at age 80", text: "Died at Schuilingsoord in Zuidlaren.", srcs: ["d1931"] }
-      ],
-      why: "Proven father of Reinier: same mother, Sophia Bruining, in the 1879 birth deed; named 'Jan Willem' in Reinier's 1904 marriage deed.",
-      sib: "Probable brother (unproven): Jacob Willem Lokhorst, born about 1847 in Zevenaar, married in Anloo in 1874.",
-      parents: ["rl", "wh"]
-    },
-    sb: {
-      n: "Sophia Bruining",
-      short: "Sophia Bruining",
-      years: "c.1854–1943",
-      d: "c. 1854 Anloo – 5 Mar 1943 Schuilingsoord",
-      rel: "2nd great-grandmother",
-      branch: 1,
-      p: "proven",
-      lp: "proven",
-      f: [
-        ["Arbeidster (labourer), 21, born in Anloo, when she married Jan Willem Lokhorst on 21 August 1875.", ["m1875"]],
-        ["Died 5 March 1943 at Schuilingsoord (Zuidlaren), aged 88.", ["d1943"]]
-      ],
-      events: [
-        { date: "21 Aug 1875", place: "Anloo", title: "Married Jan Willem Lokhorst", text: "Labourer aged 21 born in Anloo.", srcs: ["m1875"] },
-        { date: "5 Mar 1943", place: "Schuilingsoord, Zuidlaren", title: "Died at age 88", text: "Passed away in Schuilingsoord during the Second World War.", srcs: ["d1943"] }
-      ],
-      why: "Proven mother of Reinier. Her given name Sophia returns in her granddaughter Sophia Jakoba and your middle name Sophie.",
-      parents: ["fcb", "js"]
-    },
-    roelof: {
-      n: "Roelof Beukinga",
-      short: "Roelof",
-      years: "1833–1916",
-      d: "12 Jan 1833 Anloo – 1 Dec 1916 Anloo",
-      rel: "2nd great-grandfather",
-      branch: 1,
-      p: "proven",
-      lp: "proven",
-      f: [
-        ["Born 12 January 1833 in Anloo. Arbeider, 37, when he married Grietje Geerts on 14 May 1870.", ["m1870"]],
-        ["Arbeider, 42, at Aaltje's birth in 1875; winkelier (shopkeeper) in 1904.", ["b1875", "m1904"]],
-        ["Died 1 December 1916 in Anloo, aged 83.", ["d1916"]]
-      ],
-      events: [
-        { date: "12 Jan 1833", place: "Anloo", title: "Born in Anloo", text: "Son of Roelof Beukinga sr. and Aaltien Kremer.", srcs: ["m1870"] },
-        { date: "14 May 1870", place: "Anloo", title: "Married Grietje Geerts", text: "Labourer aged 37 marrying maidservant Grietje Geerts from Haren.", srcs: ["m1870"] },
-        { date: "1 Dec 1916", place: "Anloo", title: "Died in Anloo at age 83", text: "By 1904 he had become a shopkeeper (winkelier).", srcs: ["m1904", "d1916"] }
-      ],
-      why: "Proven father of Aaltje: named in her 1875 birth deed and 1904 marriage deed.",
-      parents: ["rbsr", "ak"]
-    },
-    grietje: {
-      n: "Grietje Geerts",
-      short: "Grietje Geerts",
-      years: "c.1845–1926",
-      d: "c. 1845 Haren – 29 Jun 1926 Anloo",
-      rel: "2nd great-grandmother",
-      branch: 1,
-      p: "proven",
-      lp: "proven",
-      f: [
-        ["Dienstmaagd (maidservant), 25, born in Haren, when she married Roelof Beukinga on 14 May 1870.", ["m1870"]],
-        ["Died 29 June 1926 in Anloo, aged 81.", ["d1926"]]
-      ],
-      events: [
-        { date: "14 May 1870", place: "Anloo", title: "Married Roelof Beukinga", text: "Maidservant from Haren, Groningen.", srcs: ["m1870"] },
-        { date: "29 Jun 1926", place: "Anloo", title: "Died in Anloo at age 81", text: "Died in Anloo.", srcs: ["d1926"] }
-      ],
-      why: "Proven mother of Aaltje: named in her 1875 birth deed.",
-      parents: ["ag", "eb"]
     },
     jwk: {
       n: "Jan Willems Kuilman",
@@ -1162,159 +874,106 @@ window.FAMILY_DATA = (() => {
       why: "Name only.",
       parents: []
     },
-    rl: {
-      n: "Reinder Lokhorst",
-      short: "Reinder Lokhorst",
-      years: "fl. 1875",
-      d: "named 1875",
-      rel: "3rd great-grandfather",
-      branch: 1,
+    wdv: {
+      n: "Willem de Vries",
+      short: "Willem",
+      years: "c. 1878–1930",
+      d: "c. 1878 Smilde – 3 Nov 1930 Smilde",
+      rel: "Great-grandfather",
+      branch: 0,
       p: "proven",
-      lp: "proven",
-      f: [["Named as father of the groom in the 1875 marriage deed.", ["m1875"]]],
-      events: [{ date: "21 Aug 1875", place: "Oldebroek / Anloo", title: "Named in son Jan Willem's marriage deed", text: "Father of Jan Willem Lokhorst.", srcs: ["m1875"] }],
-      why: "Name only; no dates found yet.",
+      f: [
+        ["Born in Smilde about 1878 (37 at his marriage in December 1915, 52 at his death), son of Klaas de Vries and Eva Katrina Bakker.", ["m1915", "d1930"]],
+        ["Landbouwer (farmer) from 1915 to 1922; arbeider (labourer) by 1924 and at his death.", ["m1915", "b1918", "s1922", "s1924", "d1930"]],
+        ["Married Wijbigje Meinders in Smilde on 10 December 1915.", ["m1915"]],
+        ["Died in Smilde on 3 November 1930, aged 52.", ["d1930"]]
+      ],
+      events: [
+        { date: "10 Dec 1915", place: "Smilde", title: "Married Wijbigje Meinders", text: "A 37-year-old farmer marrying a 20-year-old orphan, with her guardian Johannes Ossel named in the deed.", srcs: ["m1915"] },
+        { date: "1916–1924", place: "Smilde & Bovensmilde", title: "Six children registered", text: "Eva Katrina, Jacob, Margje, Klaas, Gerrit and Pieter. By Pieter's birth in 1924 Willem is a labourer.", srcs: ["s1916", "b1918", "s1919", "s1920", "s1922", "s1924"] },
+        { date: "3 Nov 1930", place: "Smilde", title: "Died in Smilde", text: "Died aged 52, an arbeider.", srcs: ["d1930"] }
+      ],
+      why: "Proven: named as father in Jacob's birth deed, and his own marriage and death deeds give his parents.",
+      parents: ["klaasdv", "ekbakker"]
+    },
+    wmeinders: {
+      n: "Wijbigje Meinders",
+      short: "Wijbigje",
+      years: "b. c. 1895",
+      d: "b. c. 1895, Smilde",
+      rel: "Great-grandmother",
+      branch: 0,
+      p: "proven",
+      f: [
+        ["Born in Smilde about 1895, daughter of Jacob Meinders and Margje Popken. Both parents had died by the time she married at 20, so the deed names a guardian, Johannes Ossel.", ["m1915"]],
+        ["Mother of seven children born between 1916 and about 1930. Widowed in November 1930.", ["s1916", "b1918", "s1919", "s1920", "s1922", "s1924", "m1942s", "m1944r", "m1950s", "d1930"]],
+        ["In June 1942 she was working as a brugafdraaister (bridge operator).", ["m1942s"]]
+      ],
+      events: [
+        { date: "10 Dec 1915", place: "Smilde", title: "Married Willem de Vries", text: "Married at 20; both her parents were dead.", srcs: ["m1915"] },
+        { date: "3 Nov 1930", place: "Smilde", title: "Widowed", text: "Willem died, leaving her with seven children, the youngest a baby or not yet born.", srcs: ["d1930", "m1950s"] },
+        { date: "18 Jun 1942", place: "Smilde", title: "Bridge operator", text: "Listed as brugafdraaister at the marriage of her daughter Eva Katrina.", srcs: ["m1942s"] }
+      ],
+      why: "Proven: named as mother in Jacob's birth deed and in all her children's deeds.",
+      parents: ["jmeinders", "mpopken"]
+    },
+    klaasdv: {
+      n: "Klaas de Vries",
+      short: "Klaas",
+      years: "d. before 1915",
+      d: "Smilde; died before Dec 1915",
+      rel: "2nd great-grandfather",
+      branch: 0,
+      p: "proven",
+      f: [["Named as father of Willem de Vries; already deceased in December 1915.", ["m1915", "d1930"]]],
+      events: [],
+      why: "Named in his son's marriage and death deeds. His own records have not been searched yet.",
       parents: []
     },
-    wh: {
-      n: "Wijnandina Hendriks",
-      short: "W. Hendriks",
-      years: "fl. 1875",
-      d: "named 1875",
-      rel: "3rd great-grandmother",
-      branch: 1,
+    ekbakker: {
+      n: "Eva Katrina Bakker",
+      short: "Eva Katrina",
+      years: "fl. 1915",
+      d: "Smilde; alive Dec 1915",
+      rel: "2nd great-grandmother",
+      branch: 0,
       p: "proven",
-      lp: "proven",
-      f: [["Named as mother of the groom in the 1875 marriage deed.", ["m1875"]]],
-      events: [{ date: "21 Aug 1875", place: "Oldebroek / Anloo", title: "Named in son Jan Willem's marriage deed", text: "Spelled 'Wijnandina Catharina Hendriksen' in the record of probable brother Jacob Willem.", srcs: ["m1875"] }],
-      why: "Name only.",
+      f: [["Named as mother of Willem de Vries; alive and without occupation in December 1915. Her granddaughter Eva Katrina (1916) carries her name.", ["m1915", "s1916"]]],
+      events: [],
+      why: "Named in her son's marriage and death deeds. Her own records have not been searched yet.",
       parents: []
     },
-    fcb: {
-      n: "Frederik Christiaans Bruining",
-      short: "F.C. Bruining",
-      years: "fl. 1875",
-      d: "named 1875",
-      rel: "3rd great-grandfather",
-      branch: 1,
+    jmeinders: {
+      n: "Jacob Meinders",
+      short: "Jacob",
+      years: "d. before 1915",
+      d: "Smilde; died before Dec 1915",
+      rel: "2nd great-grandfather",
+      branch: 0,
       p: "proven",
-      lp: "proven",
-      f: [["Named as father of the bride in the 1875 marriage deed.", ["m1875"]]],
-      events: [{ date: "21 Aug 1875", place: "Anloo", title: "Named in daughter Sophia's marriage deed", text: "Father of Sophia Bruining.", srcs: ["m1875"] }],
-      why: "Name only; no dates found yet.",
+      f: [["Named as father of Wijbigje Meinders; already deceased in December 1915. His grandson Jacob (1918), your grandfather, carries his name.", ["m1915", "b1918"]]],
+      events: [],
+      why: "Named in his daughter's marriage deed. His own records have not been searched yet.",
       parents: []
     },
-    js: {
-      n: "Jakobje Stel",
-      short: "Jakobje Stel",
-      years: "fl. 1875",
-      d: "named 1875",
-      rel: "3rd great-grandmother",
-      branch: 1,
+    mpopken: {
+      n: "Margje Popken",
+      short: "Margje",
+      years: "d. before 1915",
+      d: "Smilde; died before Dec 1915",
+      rel: "2nd great-grandmother",
+      branch: 0,
       p: "proven",
-      lp: "proven",
-      f: [["Named as mother of the bride in the 1875 marriage deed.", ["m1875"]]],
-      events: [{ date: "21 Aug 1875", place: "Anloo", title: "Named in daughter Sophia's marriage deed", text: "Her name Jakobje is echoed in great-granddaughter Sophia Jakoba (1917).", srcs: ["m1875"] }],
-      why: "Name only.",
+      f: [["Named as mother of Wijbigje Meinders; already deceased in December 1915. Her granddaughter Margje (1919) carries her name.", ["m1915", "s1919"]]],
+      events: [],
+      why: "Named in her daughter's marriage deed. Her own records have not been searched yet.",
       parents: []
     },
-    rbsr: {
-      n: "Roelof Beukinga (sr.)",
-      short: "Roelof Beukinga sr.",
-      years: "fl. 1870",
-      d: "named 1870",
-      rel: "3rd great-grandfather",
-      branch: 1,
-      p: "proven",
-      lp: "proven",
-      f: [["Named as father of the groom in the 1870 marriage deed.", ["m1870"]]],
-      events: [{ date: "14 May 1870", place: "Anloo", title: "Named in son Roelof's marriage deed", text: "Father of Roelof Beukinga (1833–1916).", srcs: ["m1870"] }],
-      why: "Name only; no dates found yet.",
-      parents: []
-    },
-    ak: {
-      n: "Aaltien Kremer",
-      short: "Aaltien Kremer",
-      years: "fl. 1870",
-      d: "named 1870",
-      rel: "3rd great-grandmother",
-      branch: 1,
-      p: "proven",
-      lp: "proven",
-      f: [["Named as mother of the groom in the 1870 marriage deed.", ["m1870"]]],
-      events: [{ date: "14 May 1870", place: "Anloo", title: "Named in son Roelof's marriage deed", text: "Her name Aaltien returns in Aaltje Beukinga (1875) and Aaltje Hooites (1940).", srcs: ["m1870"] }],
-      why: "Name only.",
-      parents: []
-    },
-    ag: {
-      n: "Andries Geerts",
-      short: "Andries Geerts",
-      years: "fl. 1870",
-      d: "named 1870",
-      rel: "3rd great-grandfather",
-      branch: 1,
-      p: "proven",
-      lp: "proven",
-      f: [["Named as father of the bride in the 1870 marriage deed.", ["m1870"]]],
-      events: [{ date: "14 May 1870", place: "Haren", title: "Named in daughter Grietje's marriage deed", text: "Father of Grietje Geerts.", srcs: ["m1870"] }],
-      why: "Name only; no dates found yet.",
-      parents: []
-    },
-    eb: {
-      n: "Elisabet Baving",
-      short: "Elisabet Baving",
-      years: "fl. 1870",
-      d: "named 1870",
-      rel: "3rd great-grandmother",
-      branch: 1,
-      p: "proven",
-      lp: "proven",
-      f: [["Named as mother of the bride in the 1870 marriage deed.", ["m1870"]]],
-      events: [{ date: "14 May 1870", place: "Haren", title: "Named in daughter Grietje's marriage deed", text: "Mother of Grietje Geerts.", srcs: ["m1870"] }],
-      why: "Name only; no dates found yet.",
-      parents: []
-    },
-    u1: { unknown: true, n: "Father of J. de Vries", short: "Unknown", years: "?", d: "unknown", branch: 0, p: "unproven", parents: [] },
-    u2: { unknown: true, n: "Mother of J. de Vries", short: "Unknown", years: "?", d: "unknown", branch: 0, p: "unproven", parents: [] }
+    u3: { unknown: true, n: "Father of S.J.A. Lokhorst", short: "Unknown", years: "?", d: "unknown", branch: 1, p: "unproven", parents: [] },
+    u4: { unknown: true, n: "Mother of S.J.A. Lokhorst", short: "Unknown", years: "?", d: "unknown", branch: 1, p: "unproven", parents: [] }
   };
 
   const STORIES = [
-    {
-      id: "beukinga",
-      year: 1870,
-      h: "The Beukinga line: Annen",
-      sub: "Roelof Beukinga and Grietje Geerts, 1833–1926",
-      people: ["roelof", "grietje", "aaltje"],
-      leadSrc: "m1870",
-      fact: [
-        ["Roelof Beukinga was born in Anloo in 1833, son of Roelof Beukinga and Aaltien Kremer. He married at 37, in 1870, to Grietje Geerts, a 25-year-old dienstmaagd (maidservant) from Haren, Groningen.", ["m1870"]],
-        ["He was an arbeider (labourer) in 1870 and 1875, and is described as a winkelier (shopkeeper) in 1904.", ["m1870", "b1875", "m1904"]],
-        ["Their daughter Aaltje was born in Annen in 1875. Roelof died in Anloo in 1916, aged 83; Grietje in 1926, aged 81.", ["b1875", "d1916", "d1926"]]
-      ],
-      ctx: [
-        ["Annen lies on the Hondsrug, halfway between Zuidlaren and Gieten. Until 1998 it was the main village of the municipality of Anloo. Its grassy brink is described as the largest in Europe, and a hunebed (D9) stands inside the old village centre.", ["w_annen"]],
-        ["The Western European agricultural crisis of 1878–1895 overlapped with the years when Roelof worked as a labourer and his children were young.", ["w_crisis"]]
-      ]
-    },
-    {
-      id: "lokhorst",
-      year: 1875,
-      h: "The Lokhorst line: from Oldebroek to the Hondsrug",
-      sub: "Jan Willem Lokhorst and Sophia Bruining, 1875–1943",
-      people: ["jwl", "sb", "reinier"],
-      leadSrc: "m1875",
-      fact: [
-        ["Jan Willem Lokhorst was born about 1851 in Oldebroek, Gelderland. By 1875 he worked as a boerenknecht (farmhand) in Drenthe and married Sophia Bruining, an arbeidster born in Anloo, on 21 August 1875.", ["m1875"]],
-        ["In January 1879, when their son Reinier was born in Eext, the father was a tolgaarder (toll keeper).", ["b1879"]],
-        ["By 1904 he is listed as an arbeider. He died at Schuilingsoord (Zuidlaren) in 1931, aged 80; Sophia died there in 1943, aged 88.", ["m1904", "d1931", "d1943"]],
-        ["Why he moved from Gelderland to Drenthe is not in any record found.", []]
-      ],
-      ctx: [
-        ["Between 1878 and 1895 Western Europe went through an agricultural crisis as cheap North American grain pushed prices down. Large farmers mechanised to save wages, rural work shrank, and many moved to cities or emigrated.", ["w_crisis"]],
-        ["Unlike most European states, the Dutch government kept import duties low and pushed farmers to modernise through research, education, and advice.", ["w_crisis"]],
-        ["Drenthe villages were typically esdorpen: a village green (brink) beside shared arable fields (the es), placed between dry sandy ground and wet meadows.", ["w_esdorp"]]
-      ]
-    },
     {
       id: "dethmers",
       year: 1901,
@@ -1339,23 +998,6 @@ window.FAMILY_DATA = (() => {
       ]
     },
     {
-      id: "reinier_aaltje",
-      year: 1904,
-      h: "Reinier and Aaltje: two second chances",
-      sub: "Reinier Lokhorst and Aaltje Beukinga, 1904–1970",
-      people: ["reinier", "aaltje", "sjl"],
-      leadSrc: "m1904",
-      fact: [
-        ["Both had been married before: Reinier to Grietje Elling, Aaltje to Bernard Klouwen. Both marriages ended in divorce. They married each other in Anloo on 12 November 1904; the deed records the recognition of one child.", ["m1904"]],
-        ["Reinier was a labourer throughout his recorded working life: arbeider in 1904 and 1917, landarbeider in 1939.", ["m1904", "b1917", "m1939"]],
-        ["Their daughter Sophia Jakoba was born in Annen on 27 December 1917.", ["b1917"]],
-        ["Reinier died in Assen in 1965, aged 86; his neighbours at Annerstreek, Annen placed a death notice. Aaltje died in De Wijk in 1970.", ["d1965", "n1965", "d1970"]]
-      ],
-      ctx: [
-        ["During the Second World War, on 7–8 April 1945, roughly 700 French SAS paratroopers dropped over north-western Drenthe in Operation Amherst to seize bridges and disrupt retreating German forces until Canadian troops arrived.", ["w_amherst"]]
-      ]
-    },
-    {
       id: "deboer",
       year: 1917,
       h: "The de Boer line: a family of sea pilots",
@@ -1370,24 +1012,6 @@ window.FAMILY_DATA = (() => {
       ],
       ctx: [
         ["IJmuiden (municipality Velsen) only came into existence when the North Sea Canal opened on 1 November 1876, dug from 1865 onward by thousands of workers from across the Netherlands, Flanders, and Germany.", ["w_ijmuiden"]]
-      ]
-    },
-    {
-      id: "sophia",
-      year: 1939,
-      h: "Sophia Jakoba: from Annen to Coevorden",
-      sub: "The probable link to your father, 1939–1951",
-      people: ["sjl", "willemjan", "jdevries"],
-      leadSrc: "m1939",
-      fact: [
-        ["At 21, in 1939, Sophia Jakoba Lokhorst was a dienstbode living in Anloo. On 10 May 1939 she married Geert Hooites, a 28-year-old butcher born in Slochteren.", ["m1939", "bHooites"]],
-        ["Two daughters followed in Anloo: Aaltje (February 1940) and Zwaantje (October 1941), carrying the names of their grandmothers.", ["n1940", "n1941", "m1939"]],
-        ["In February 1951 a son, Willem Jan, was registered in Coevorden to J. de Vries and S.J. Lokhorst.", ["n1951"]],
-        ["Still missing: how the Hooites marriage ended and a marriage record to J. de Vries. Until confirmed, the link from Sophia Jakoba to Willem Jan remains marked Probable.", []]
-      ],
-      ctx: [
-        ["In the first half of the twentieth century a large share of Dutch working women served as live-in dienstboden (domestic servants), receiving board, lodging, and a modest wage. After 1950 household mechanisation and rising wages caused the occupation to vanish rapidly.", ["w_dienst"]],
-        ["Coevorden is a historic border fortress town on the route from Groningen to Münster, with rail links to Zwolle, Emmen, and Bad Bentheim. After WWII Emmen expanded into the regional hub.", ["w_coev"]]
       ]
     },
     {
@@ -1427,31 +1051,31 @@ window.FAMILY_DATA = (() => {
     },
     {
       id: "devries",
-      year: 1951,
-      h: "The de Vries line",
-      sub: "Your paternal grandfather J. de Vries",
-      people: ["jdevries", "willemjan", "veerle"],
-      leadSrc: "n1951",
+      year: 1915,
+      h: "The de Vries line: Smilde",
+      sub: "Willem de Vries and Wijbigje Meinders, 1915–1951",
+      people: ["wdv", "wmeinders", "jdevries", "sjl", "willemjan"],
+      leadSrc: "b1918",
       fact: [
-        ["The only public record found so far is the 23 February 1951 Emmer Courant birth column for Coevorden, which names him only as 'J de Vries'.", ["n1951"]],
-        ["First name, birth date, parents, and occupation remain open until confirmed by family knowledge or a CBG persoonskaart.", []]
+        ["Willem de Vries, a 37-year-old farmer from Smilde, married 20-year-old Wijbigje Meinders on 10 December 1915. Her parents, Jacob Meinders and Margje Popken, had both died, and the deed names her guardian, Johannes Ossel.", ["m1915"]],
+        ["Seven children followed: Eva Katrina (1916), Jacob (1918), Margje (1919), Klaas (1920), Gerrit (1922), Pieter (1924) and Angenis (about 1930). The first four carry the names of their four grandparents.", ["s1916", "b1918", "s1919", "s1920", "s1922", "s1924", "m1950s"]],
+        ["Jacob, your grandfather, was born at 5 in the morning on 19 February 1918 in Kloosterveen, in the municipality of Smilde.", ["b1918"]],
+        ["By 1924 Willem was listed as a labourer. He died in Smilde on 3 November 1930, aged 52. In 1942 Wijbigje was working as a brugafdraaister (bridge operator).", ["s1924", "d1930", "m1942s"]],
+        ["In February 1951 a son, Willem Jan, was registered in Coevorden to J. de Vries and S.J. Lokhorst. Your father confirms his parents as Jacob de Vries, born 19 February 1918 in Smilde, and S.J.A. Lokhorst, born 21 July 1923 in Amsterdam.", ["n1951"]],
+        ["Where and when Jacob and S.J.A. Lokhorst married, and how a girl from Amsterdam came to Drenthe, is not in any record found yet.", []]
       ],
       ctx: [
-        ["Because 'de Vries' is one of the most common surnames in the Netherlands, no earlier generation is linked until a given name and birth year establish identity without homonym risk.", ["w_coev"]]
+        ["Smilde lies on both sides of the Drentsche Hoofdvaart, south-southwest of Assen. It is a ribbon village (lintdorp) about 15.5 kilometres long, made up of Bovensmilde, Smilde, Hijkersmilde and Hoogersmilde.", ["w_smilde"]],
+        ["Peat digging in the Smilde fens started around 1630, and the Drentsche Hoofdvaart canal through Smilde to Assen was completed between 1767 and 1771.", ["w_smilde"]],
+        ["Coevorden is a historic border fortress town on the route from Groningen to Münster, with rail links to Zwolle, Emmen, and Bad Bentheim.", ["w_coev"]]
       ]
     }
   ];
 
   // Real geographic coordinates for the Netherlands & NW Germany
   const PLACES = [
-    { id: "annen", name: "Annen & Anloo", region: "Drenthe", lat: 53.0586, lon: 6.7219, span: "1833–1965", people: ["roelof", "grietje", "jwl", "sb", "reinier", "aaltje", "sjl", "rbsr", "ak", "fcb", "js"] },
-    { id: "eext", name: "Eext", region: "Drenthe", lat: 53.0203, lon: 6.7336, span: "1879", people: ["reinier", "jwl", "sb"] },
-    { id: "zuidlaren", name: "Schuilingsoord (Zuidlaren)", region: "Drenthe", lat: 53.0956, lon: 6.7167, span: "1931–1943", people: ["jwl", "sb"] },
-    { id: "assen", name: "Assen", region: "Drenthe", lat: 52.9925, lon: 6.5649, span: "1965", people: ["reinier"] },
-    { id: "dewijk", name: "De Wijk", region: "Drenthe", lat: 52.6719, lon: 6.2908, span: "1970", people: ["aaltje"] },
+    { id: "smilde", name: "Smilde & Kloosterveen", region: "Drenthe", lat: 52.9536, lon: 6.4500, span: "1878–1950", people: ["jdevries", "wdv", "wmeinders", "klaasdv", "ekbakker", "jmeinders", "mpopken"] },
     { id: "coevorden", name: "Coevorden", region: "Drenthe", lat: 52.6614, lon: 6.7405, span: "1951", people: ["willemjan", "jdevries", "sjl"] },
-    { id: "oldebroek", name: "Oldebroek", region: "Gelderland", lat: 52.4447, lon: 5.9103, span: "c. 1851", people: ["jwl", "rl", "wh"] },
-    { id: "haren", name: "Haren", region: "Groningen", lat: 53.1731, lon: 6.6094, span: "c. 1845", people: ["grietje", "ag", "eb"] },
     { id: "blijham", name: "Blijham & Wedde", region: "Groningen", lat: 53.1061, lon: 7.0928, span: "1904–1941", people: ["sijbolt", "grietjek", "jwd"] },
     { id: "nieuwscheemda", name: "Nieuw Scheemda", region: "Groningen", lat: 53.2089, lon: 6.9539, span: "1878–1892", people: ["sijbolt", "hessel", "aaltjed"] },
     { id: "nieuwolda", name: "Nieuwolda", region: "Groningen", lat: 53.2414, lon: 6.9767, span: "c. 1847", people: ["hessel", "sijbolths", "dieverjans"] },
@@ -1465,7 +1089,7 @@ window.FAMILY_DATA = (() => {
     { id: "haarlem", name: "Haarlem", region: "Noord-Holland", lat: 52.3874, lon: 4.6462, span: "1959", people: ["margriet"] },
     { id: "velsen", name: "Velsen & IJmuiden", region: "Noord-Holland", lat: 52.4608, lon: 4.6186, span: "1917", people: ["alke", "neeltje", "antje", "jdb", "abruin"] },
     { id: "egmond", name: "Egmond aan Zee", region: "Noord-Holland", lat: 52.6178, lon: 4.6231, span: "1952", people: ["neeltje", "alke", "antje"] },
-    { id: "amsterdam", name: "Amsterdam", region: "Noord-Holland", lat: 52.3676, lon: 4.9041, span: "1942–1950", people: ["antje"] },
+    { id: "amsterdam", name: "Amsterdam", region: "Noord-Holland", lat: 52.3676, lon: 4.9041, span: "1923–1950", people: ["sjl", "antje"] },
     { id: "denhelder", name: "Den Helder", region: "Noord-Holland", lat: 52.9563, lon: 4.7608, span: "1897–1922", people: ["neeltje", "wvl", "jdg", "alke"] },
     { id: "vlieland", name: "Vlieland", region: "Friesland", lat: 53.2967, lon: 5.0667, span: "1891", people: ["alke", "jdb", "abruin"] },
     { id: "vlissingen", name: "Vlissingen", region: "Zeeland", lat: 51.4425, lon: 3.5736, span: "1921–1938", people: ["alke", "neeltje", "antje"] },
@@ -1473,20 +1097,24 @@ window.FAMILY_DATA = (() => {
   ];
 
   const QUESTIONS = [
-    { num: 1, status: "open", q: "Was your father's mother called Sophia (Sophie, Fie) Lokhorst, born 27 December 1917 in Annen?", why: "The 1951 notice names the mother only as 'S J Lokhorst'. One woman with those initials appears in Drenthe: Sophia Jakoba Lokhorst of Annen. A yes confirms the entire Lokhorst and Beukinga branch." },
-    { num: 2, status: "open", q: "Did your father have two older half-sisters, Aaltje and Zwaantje Hooites (born 1940 and 1941)?", why: "Sophia Jakoba married butcher Geert Hooites in 1939. A yes confirms Question 1 immediately." },
-    { num: 3, status: "open", q: "What was grandfather de Vries's first name (the 'J.'), when and where was he born, and what was his work?", why: "'De Vries' is one of the most common Dutch surnames. Without a first name and birth year it is impossible to isolate the right man." },
-    { num: 4, status: "open", q: "Where did the de Vries family live in the 1950s and 1960s? Coevorden town, or a nearby village like Schoonebeek or Dalen?", why: "Identifies which population register and local newspapers to search next." },
-    { num: 5, status: "answered", q: "Was tante Diewer married to bank director Hessel Jacob Schuth, and did he write the poetry booklet?", why: "Confirmed by your mother on 27 Dec 2026: Diewer Katharina Dethmers married Hessel Schuth (whom she fondly called her 'engel'), and he wrote the poetry booklet." },
-    { num: 6, status: "answered", q: "How are the Koningsteins (Maarten, Jan, Marieke, Geert) from Haarlem related?", why: "Answered by your mother on 27 Dec 2026: Jan Koningstein married Marie, the sister of oma Neeltje Johanna van Leeuwen." },
-    { num: 7, status: "open", q: "For your mother or Jane: the Fafiani husband's first name, marriage year, and the title of the Westerwolde families book.", why: "Marriages after 1951 are closed to the public, so Fafiani details must come from family papers. The Westerwolde book could extend the Dethmers line further back." },
-    { num: 8, status: "open", q: "Photographs of the old Dethmers family tree, Sijbolt's letter, and Jan Willem's Germany papers.", why: "Your mother plans to look them up. They will let us verify dates and workplaces against primary records." },
-    { num: 9, status: "open", q: "Family decision: whether to view Jan Willem Dethmers's scanned CABR file (Nationaal Archief 2.09.09, inv. 110957, dossier 710).", why: "Only viewable in person by reservation at a Dutch archive reading room (e.g. Haarlem, The Hague, Groningen, Assen). The file itself is the only source for why he was investigated and the outcome." }
+    { num: 1, status: "answered", q: "Was your father's mother called Sophia (Sophie, Fie) Lokhorst, born 27 December 1917 in Annen?", why: "Answered by your father on 29 Dec 2026: no. His mother is S.J.A. Lokhorst, born 21 July 1923 in Amsterdam. Sophia Jakoba Lokhorst of Annen is a different woman, so she and her Lokhorst and Beukinga ancestors are now listed under look-alikes." },
+    { num: 2, status: "answered", q: "Did your father have two older half-sisters, Aaltje and Zwaantje Hooites (born 1940 and 1941)?", why: "No longer applies. They were daughters of Sophia Jakoba of Annen, who is not your father's mother." },
+    { num: 3, status: "answered", q: "What was grandfather de Vries's first name (the 'J.'), when and where was he born, and what was his work?", why: "Answered by your father on 29 Dec 2026: J. de Vries, born 19 February 1918 in Smilde. The Smilde birth deed gives his name as Jacob, son of Willem de Vries and Wijbigje Meinders. His work is still unknown." },
+    { num: 4, status: "open", q: "What do the initials S.J.A. stand for, and who were her parents?", why: "With her full first names, her 1923 Amsterdam birth deed can be found. It names her parents and opens a whole new branch." },
+    { num: 5, status: "open", q: "When and where did Jacob de Vries and S.J.A. Lokhorst marry, and what was Jacob's work?", why: "A marriage around 1950 would now be public, but none is indexed online yet. A place and year let us order the deed." },
+    { num: 6, status: "open", q: "Where did the de Vries family live in the 1950s and 1960s? Coevorden town, or a nearby village like Schoonebeek or Dalen?", why: "Identifies which population register and local newspapers to search next." },
+    { num: 7, status: "answered", q: "Was tante Diewer married to bank director Hessel Jacob Schuth, and did he write the poetry booklet?", why: "Confirmed by your mother on 27 Dec 2026: Diewer Katharina Dethmers married Hessel Schuth (whom she fondly called her 'engel'), and he wrote the poetry booklet." },
+    { num: 8, status: "answered", q: "How are the Koningsteins (Maarten, Jan, Marieke, Geert) from Haarlem related?", why: "Answered by your mother on 27 Dec 2026: Jan Koningstein married Marie, the sister of oma Neeltje Johanna van Leeuwen." },
+    { num: 9, status: "open", q: "For your mother or Jane: the Fafiani husband's first name, marriage year, and the title of the Westerwolde families book.", why: "Marriages after 1951 are closed to the public, so Fafiani details must come from family papers. The Westerwolde book could extend the Dethmers line further back." },
+    { num: 10, status: "open", q: "Photographs of the old Dethmers family tree, Sijbolt's letter, and Jan Willem's Germany papers.", why: "Your mother plans to look them up. They will let us verify dates and workplaces against primary records." },
+    { num: 11, status: "open", q: "Family decision: whether to view Jan Willem Dethmers's scanned CABR file (Nationaal Archief 2.09.09, inv. 110957, dossier 710).", why: "Only viewable in person by reservation at a Dutch archive reading room (e.g. Haarlem, The Hague, Groningen, Assen). The file itself is the only source for why he was investigated and the outcome." }
   ];
 
   const HOMONYMS = [
-    { name: "Jacob Willem Lokhorst (m. Grietje Zandvoort, Anloo 1874)", reason: "Different couple. Born about 1847 in Zevenaar, son of Reinier Lokhorst and Wijnandina Catharina Hendriksen. Likely a brother of ancestor Jan Willem Lokhorst, but outside the direct line and unproven." },
-    { name: "Sofia Jacoba Lokhorst (1887 Rijswijk, Gelderland – 1971 Rhenen)", reason: "Same name, wrong generation and region (Geldermalsen, Maurik). Too old to be the mother of a child born in 1951." },
+    { name: "Sophia Jakoba Lokhorst (b. 27 Dec 1917, Annen), m. butcher Geert Hooites 1939", reason: "Earlier shown as your father's mother, because the 1951 notice gives only the initials S.J. Your father has since given his mother as S.J.A. Lokhorst, born 21 July 1923 in Amsterdam, so this is a different woman. Her parents Reinier Lokhorst and Aaltje Beukinga, their parents, and her daughters Aaltje and Zwaantje Hooites (1940, 1941) are no longer in the tree." },
+    { name: "Jacob Willem Lokhorst (m. Grietje Zandvoort, Anloo 1874)", reason: "Part of the Anloo Lokhorst family, which turned out not to be your father's line." },
+    { name: "Sofia Jacoba Lokhorst (1887 Rijswijk, Gelderland – 1971 Rhenen)", reason: "Same first names, wrong generation and region (Geldermalsen, Maurik). Too old to be the mother of a child born in 1951." },
+    { name: "Jacob de Vries, other men of that name in Drenthe (Dwingeloo, Coevorden, Noordlaren)", reason: "Excluded. Only the Smilde birth deed matches the date your father gave, 19 February 1918." },
     { name: "Trijntje Weenink-Dethmers (Haarlem, 1959 notice)", reason: "Unknown to your mother. Your mother's Dethmers line runs through Blijham and Nieuw Scheemda; no link found." },
     { name: "Piet Dethmers & Topy Glerum (Heemstede 1937); Mrs Dethmers (Haarlem 1955)", reason: "Unknown to your mother. Dropped as leads." },
     { name: "The Blijham Dethmers family: Abel J. (1769–1849), Jakob Abels (1817–1895), Abel Jakobs (1853–1907, m. Imke Edzes), Hillechien (1881–1947)", reason: "Buried in the same Blijham cemetery as Sijbolt and Jan Willem, so an earlier ChatGPT search put them in the line. The deeds say otherwise: Sijbolt's father Hessel was born in Nieuwolda, son of Sijbolt Hessels Dethmers and Diever Jans Dethmers. No link to this Abel/Jakob branch has been found." },

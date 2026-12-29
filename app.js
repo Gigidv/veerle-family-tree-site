@@ -1021,8 +1021,8 @@
     }).join("") + `
       <section class="sum-chapter" data-ch="${STORIES.length}">
         <h2>Open Questions &amp; Excluded Look-Alikes</h2>
-        <p>Two of the nine original family questions were answered by Margriet on 27 December 2026: Tante Diewer's husband was confirmed as bank director Hessel Jacob Schuth (author of the poetry booklet), and the Haarlem Koningstein cousins connect through Jan Koningstein's marriage to Marie, sister of oma Neeltje Johanna van Leeuwen.</p>
-        <p>Seven questions remain open, led by grandfather J. de Vries's full name and confirming Sophia Jakoba Lokhorst of Annen as Willem Jan's mother. Six look-alike individuals discovered during research were checked and deliberately excluded so no homonym enters the tree.</p>
+        <p>Your mother answered two family questions on 27 December 2026: Tante Diewer's husband was confirmed as bank director Hessel Jacob Schuth (author of the poetry booklet), and the Haarlem Koningstein cousins connect through Jan Koningstein's marriage to Marie, sister of oma Neeltje Johanna van Leeuwen. On 29 December 2026 your father gave his parents: J. de Vries, born 19 February 1918 in Smilde, and S.J.A. Lokhorst, born 21 July 1923 in Amsterdam. That identified grandfather Jacob and his parents in the Smilde deeds, and it showed that Sophia Jakoba Lokhorst of Annen, earlier marked Probable, is a different woman.</p>
+        <p>Six questions remain open, led by what the initials S.J.A. stand for and who her parents were. Ten look-alike individuals and families found during research were checked and deliberately kept out of the tree so no homonym enters it.</p>
       </section>
     `;
 
